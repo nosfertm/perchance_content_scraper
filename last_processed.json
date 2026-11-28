@@ -45,10 +45,10 @@
     "deltaMinutes": 338
   },
   "spam": {
-    "messageId": "6b0b03e01b8d4f9eb4f5b4b1",
-    "time": 1795884000308,
-    "messagesAnalyzed_Total": 41554,
-    "messagesAnalyzed_lastRun": 0,
+    "messageId": "6b0b58e2a09bc210cf84fd19",
+    "time": 1795905762846,
+    "messagesAnalyzed_Total": 41689,
+    "messagesAnalyzed_lastRun": 135,
     "charactersFound_Total": 1483,
     "charactersFound_lastRun": 0,
     "charactersIgnored_Total": 0,
@@ -57,7 +57,7 @@
     "duplicatedCharacterLink_lastRun": 0,
     "duplicatedCharacterHash_Total": 0,
     "duplicatedCharacterHash_lastRun": 0,
-    "deltaMinutes": 404
+    "deltaMinutes": 363
   },
   "vent": {
     "messageId": "6b0b16bea09bc210cf849d02",
