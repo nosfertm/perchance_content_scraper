@@ -119,22 +119,52 @@ export async function resolveAvatar(character, imagePrompt, env, deps) {
     return { webp, original, publicUrl, generated };
 }
 
+// A base64 image anywhere in a string: avatars of the user/system characters,
+// metaImage, customData, and images inlined in customCode, CSS or messages.
+// Short literals (like a "data:image/" prefix check in code) are not images.
+const EMBEDDED_IMAGE = /data:image\/[\w.+-]+;base64,([A-Za-z0-9+/=]{100,})/g;
+
+export const hasDataImage = text => new RegExp(EMBEDDED_IMAGE.source).test(text);
+
+/** Calls fn on every string in the object tree, in place; fn returns the new value. */
+function mapStrings(value, fn) {
+    if (typeof value === 'string') return fn(value);
+    if (value && typeof value === 'object') {
+        for (const key of Object.keys(value)) value[key] = mapStrings(value[key], fn);
+    }
+    return value;
+}
+
+/** Replaces each embedded image with replacement(dataUrl); a string that was only the image loses its padding. */
+function swapImages(character, replacement) {
+    mapStrings(character, text => {
+        if (!text.includes('data:image/')) return text;
+        const result = text.replace(EMBEDDED_IMAGE, match => replacement(match) ?? match);
+        return text.trim().replace(EMBEDDED_IMAGE, '') === '' ? result.trim() : result;
+    });
+}
+
 /**
- * Replaces the base64 images left in a character (avatar, scene background)
- * with uploaded copies. False when an upload failed; that image is left as is.
+ * Replaces every base64 image left in a character with an uploaded copy (one
+ * upload per distinct image). False when an upload failed; that image is
+ * left as is.
  */
 export async function replaceDataImages(character, upload) {
-    const slots = [
-        [character.avatar, 'url'],
-        [character.scene?.background, 'url']
-    ];
-    let ok = true;
-    for (const [holder, key] of slots) {
-        const data = holder && DATA_URL.exec(String(holder[key] ?? ''));
-        if (!data) continue;
-        const url = await upload(Buffer.from(data[2], 'base64'));
-        if (url) holder[key] = url;
-        else ok = false;
+    const images = new Map();
+    mapStrings(character, text => {
+        for (const match of text.matchAll(EMBEDDED_IMAGE)) images.set(match[0], Buffer.from(match[1], 'base64'));
+        return text;
+    });
+    const urls = new Map();
+    for (const [dataUrl, buffer] of images) {
+        const url = await upload(buffer);
+        if (url) urls.set(dataUrl, url);
     }
-    return ok;
+    swapImages(character, dataUrl => urls.get(dataUrl));
+    return urls.size === images.size;
+}
+
+/** Removes every base64 image left in a character (the ones that could not be uploaded). */
+export function stripDataImages(character) {
+    swapImages(character, () => '');
 }

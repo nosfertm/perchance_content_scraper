@@ -6,6 +6,7 @@
  * sync validation (.github/scripts/sync-characters.mjs, readFolders).
  */
 import zlib from 'node:zlib';
+import { hasDataImage } from './images.mjs';
 
 export const CHARACTERS_DIR = 'ai-character-chat/characters';
 
@@ -186,7 +187,7 @@ export function buildCharacterFiles({ entry, analysis, rating, folderName, avata
     // Embedded images must never reach the database repo
     for (const [file, content] of files) {
         const text = Buffer.isBuffer(content) && file.endsWith('.gz') ? zlib.gunzipSync(content).toString('utf8') : String(content);
-        if (!file.endsWith('.webp') && text.includes('data:image')) throw new Error(`${folderName}/${file} still holds a data:image URL`);
+        if (!file.endsWith('.webp') && hasDataImage(text)) throw new Error(`${folderName}/${file} still holds a data:image URL`);
     }
     return files;
 }

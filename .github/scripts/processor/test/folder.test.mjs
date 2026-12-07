@@ -66,7 +66,7 @@ test('uniqueFolderName adds a suffix when taken', () => {
 
 test('buildCharacterFiles refuses to write embedded images', () => {
     const entry = rawEntry('K by x', 'K');
-    entry.character.scene.background.url = 'data:image/png;base64,AAAA';
+    entry.character.userCharacter = { avatar: { url: 'data:image/png;base64,' + 'A'.repeat(200) } };
     assert.throws(() => buildCharacterFiles({
         entry, analysis: valid(), rating: 'sfw', folderName: 'K by x', avatarWebp: Buffer.from('w'), avatarUrl: 'https://iili.io/a.png',
         nsfwPredictions: null, uuid: crypto.randomUUID(), now: new Date()

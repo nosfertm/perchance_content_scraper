@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import { avatarSource, fetchImage, toAvatarWebp, uploadFreeimage, generateAvatar, resolveAvatar, replaceDataImages } from '../images.mjs';
+import { avatarSource, fetchImage, toAvatarWebp, uploadFreeimage, generateAvatar, resolveAvatar, replaceDataImages, stripDataImages, hasDataImage } from '../images.mjs';
 
 const png = (width = 600, height = 400) => sharp({ create: { width, height, channels: 3, background: '#f00' } }).png().toBuffer();
 const dataUrl = async () => `data:image/png;base64,${(await png(40, 40)).toString('base64')}`;
@@ -106,4 +106,32 @@ test('replaceDataImages leaves no data URL in the character', async () => {
     const other = { avatar: { url: 'https://keep/me.png' }, scene: { background: { url: await dataUrl() } } };
     assert.equal(await replaceDataImages(other, async () => null), false);
     assert.equal(other.avatar.url, 'https://keep/me.png');
+});
+
+test('replaceDataImages covers every field and images embedded in code, one upload per image', async () => {
+    const a = await dataUrl();
+    const b = `data:image/png;base64,${(await png(30, 30)).toString('base64')}`;
+    const character = {
+        avatar: { url: 'https://keep/me.png' },
+        userCharacter: { avatar: { url: a } },
+        metaImage: ` ${a}`,
+        customData: { PUBLIC: { characters: { x: { url: b } } } },
+        customCode: `oc.thread.avatar = "${a}"; if (url.startsWith("data:image/")) {}`,
+        messageWrapperStyle: `background: url(${b});`,
+        initialMessages: [{ content: `<img src="${a}">` }]
+    };
+    const uploaded = [];
+    assert.equal(await replaceDataImages(character, async buffer => { uploaded.push(buffer); return `https://iili.io/${uploaded.length}.png`; }), true);
+    assert.equal(uploaded.length, 2);
+    assert.ok(!hasDataImage(JSON.stringify(character)));
+    assert.equal(character.userCharacter.avatar.url, 'https://iili.io/1.png');
+    assert.match(character.customCode, /startsWith\("data:image\/"\)/, 'short literals are left alone');
+});
+
+test('stripDataImages removes what could not be uploaded', () => {
+    const character = { avatar: { url: 'data:image/png;base64,' + 'A'.repeat(200) }, customCode: 'x = "data:image/png;base64,' + 'B'.repeat(200) + '"' };
+    stripDataImages(character);
+    assert.equal(character.avatar.url, '');
+    assert.equal(character.customCode, 'x = ""');
+    assert.ok(!hasDataImage(JSON.stringify(character)));
 });
