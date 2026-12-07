@@ -10,6 +10,13 @@ This is a web scraper that collects characters shared in the comment section of 
 - Characters that DON'T pass the filter are **discarded**.
 - **Credits are always preserved**, including the original username, nickname, or user ID.  
 
+## ⚙️ Processing
+
+- **Collection** (`perchance-comment-scraper.yaml`, every 2 hours) saves new shares to `scrape/perchance_comments/Raw/` on the `perchance_comments` branch, skipping characters already collected or published.
+- **Processing** (`process-raw-characters.yaml`) takes the oldest Raw characters, drops duplicates and broken shares, classifies the rest with free AI providers (Gemini, Workers AI, Groq) and commits the accepted ones to [perchance-character-database](https://github.com/nosfertm/perchance-character-database), which publishes them to the gallery.
+- Characters the AI refuses or is unsure about go to `Manual Review`, illegal content to `Quarantine`, duplicates and invalid shares to `Discarded`, each with a `_reason.json`.
+- Code and tests: `.github/scripts/processor/` (`npm test`; the tests expect the database repo checked out next to this one, or `DB_REPO` pointing to it).
+
 ## ❌ Content Removal  
 
 If you want your character removed from the gallery, **open an issue [here](https://github.com/nosfertm/perchance-character-database/issues/new?template=report-content.yaml)**  

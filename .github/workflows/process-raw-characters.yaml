@@ -1,0 +1,172 @@
+# Raw characters -> perchance-character-database
+#
+# Takes characters from the scraper queue (branch perchance_comments,
+# scrape/perchance_comments/Raw), classifies them with free AI providers and
+# commits the valid ones straight to the database repo's main branch; that
+# push runs the database repo's sync to Supabase. The queue is committed
+# only after the database push succeeded. See .github/scripts/processor/.
+#
+# Manual runs default to a dry run: nothing is uploaded or committed, and the
+# summary plus the folders that would be published are kept as an artifact.
+
+name: Process Raw Characters
+
+on:
+  # Off until a dry run has been checked
+  # schedule:
+  #   - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'Characters to classify in this run'
+        type: number
+        default: 25
+      dry_run:
+        description: 'Dry run (no uploads, no commits)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    # Shared with the scraper: only one of them writes to perchance_comments at a time
+    concurrency:
+      group: perchance-comments-writer
+      cancel-in-progress: false
+
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      BATCH_SIZE: ${{ inputs.batch_size || 25 }}
+
+    steps:
+      # Scripts (main)
+      - uses: actions/checkout@v7
+
+      - name: Checkout queue
+        uses: actions/checkout@v7
+        with:
+          ref: perchance_comments
+          path: queue
+          token: ${{ secrets.PAT_GITHUB_ACTIONS }}
+          sparse-checkout: scrape/perchance_comments
+
+      - name: Checkout character database
+        uses: actions/checkout@v7
+        with:
+          repository: nosfertm/perchance-character-database
+          path: db
+          token: ${{ secrets.PAT_GITHUB_ACTIONS }}
+          sparse-checkout: |
+            .github
+            ai-character-chat/characters
+            categories.json
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # package-lock.json is not tracked; the processor does not need Chrome
+      - name: Install dependencies
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Process
+        env:
+          GEMINI_TOKEN: ${{ secrets.GEMINI_TOKEN }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          FREEIMAGE_TOKEN: ${{ secrets.FREEIMAGE_TOKEN }}
+        run: |
+          node .github/scripts/processor/process-raw.mjs --queue=queue --db=db \
+            --batch-size="$BATCH_SIZE" --summary=summary.json \
+            $([ "$DRY_RUN" = "true" ] && echo --dry-run)
+
+      # Keeps the issue templates in step with categories.json, so the
+      # database repo's template workflow finds nothing to change
+      - name: Update issue templates
+        working-directory: db
+        run: |
+          if ! git diff --quiet -- categories.json; then
+            python .github/scripts/update_categories_on_templates.py
+          fi
+
+      - name: Summary
+        if: always()
+        run: |
+          [ -f summary.json ] || exit 0
+          node -e '
+            const s = require("./summary.json");
+            const list = items => items.map(i => `- ${i.folder}${i.rating ? ` (${i.rating})` : ""}${i.reason ? `: ${i.reason}` : ""}`).join("\n") || "- none";
+            console.log([
+              `## Raw processing${process.env.DRY_RUN === "true" ? " (dry run)" : ""}`,
+              `Published ${s.published.length}, discarded ${s.discarded.length}, manual review ${s.manualReview.length}, quarantine ${s.quarantine.length}, pending ${s.pending}, not reached ${s.remaining}, new tags ${s.newTags}`,
+              `AI calls today: ${JSON.stringify(s.providers)}`,
+              "### Published", list(s.published),
+              "### Manual review", list(s.manualReview),
+              "### Quarantine", list(s.quarantine),
+              "### Discarded", list(s.discarded)
+            ].join("\n\n"));
+          ' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Collect dry run output
+        if: env.DRY_RUN == 'true'
+        run: |
+          mkdir -p dry-run
+          cp summary.json dry-run/
+          node -e 'for (const p of require("./summary.json").published) console.log(p.path)' | while IFS= read -r folder; do
+            mkdir -p "dry-run/$(dirname "$folder")"
+            cp -r "db/$folder" "dry-run/$folder"
+          done
+
+      - name: Upload dry run output
+        if: env.DRY_RUN == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: dry-run
+          path: dry-run
+          retention-days: 14
+
+      - name: Commit to the character database
+        if: env.DRY_RUN != 'true'
+        working-directory: db
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A ai-character-chat/characters categories.json .github/ISSUE_TEMPLATE
+          if git diff --cached --quiet; then
+            echo "Nothing to publish"
+            exit 0
+          fi
+          count=$(node -e 'console.log(require("../summary.json").published.length)')
+          git commit -q -m "Add $count characters from the scraper"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
+
+      - name: Commit the queue
+        if: env.DRY_RUN != 'true'
+        working-directory: queue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A scrape/perchance_comments
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -q -m "Process Raw characters"
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git pull --rebase
+          done
+          exit 1
