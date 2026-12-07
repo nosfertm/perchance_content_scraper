@@ -17,8 +17,9 @@
  *   node .github/scripts/processor/process-raw.mjs --queue=<dir> --db=<dir>
  *        [--batch-size=25] [--per-call=5] [--dry-run] [--summary=<file.json>]
  *
- * Environment: GEMINI_TOKEN, GEMINI_MODEL, CLOUDFLARE_ACCOUNT_ID,
- * CLOUDFLARE_API_TOKEN, GROQ_API_KEY, FREEIMAGE_TOKEN; PROCESSOR_FAKE_AI=1
+ * Environment: GEMINI_TOKEN, MISTRAL_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY,
+ * CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (and *_MODEL overrides, see
+ * providers.mjs), FREEIMAGE_TOKEN; PROCESSOR_FAKE_AI=1
  * replaces the AI with a stub that accepts everything (local tests only).
  * --dry-run uploads nothing and generates no image; files are still written
  * locally (the workflow does not commit them).

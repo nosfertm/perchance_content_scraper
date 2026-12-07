@@ -5,7 +5,7 @@ import { loadState, saveState } from '../state.mjs';
 import { ProviderError, makeProviders, ProviderChain } from '../providers.mjs';
 import { tmpDir } from './helpers.mjs';
 
-const ENV = { GEMINI_TOKEN: 'g', CLOUDFLARE_ACCOUNT_ID: 'acc', CLOUDFLARE_API_TOKEN: 'cf', GROQ_API_KEY: 'q' };
+const ENV = { GEMINI_TOKEN: 'g', CLOUDFLARE_ACCOUNT_ID: 'acc', CLOUDFLARE_API_TOKEN: 'cf' };
 const NOW = new Date('2026-12-06T15:00:00Z');
 
 const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...headers } });
@@ -17,7 +17,8 @@ function fakeFetch(handlers) {
     const calls = [];
     const fetchImpl = async (url, init) => {
         const host = new URL(url).hostname;
-        const name = host.includes('googleapis') ? 'gemini' : host.includes('cloudflare') ? 'workers' : 'groq';
+        const name = host.includes('googleapis') ? 'gemini' : host.includes('cloudflare') ? 'workers'
+            : host.includes('mistral') ? 'mistral' : host.includes('openrouter') ? 'openrouter' : 'groq';
         calls.push({ name, url, body: init?.body ? JSON.parse(init.body) : null, headers: init?.headers });
         return handlers[name]();
     };
@@ -32,7 +33,9 @@ test('state: missing file is an empty state and saves round-trip', () => {
 });
 
 test('makeProviders keeps only providers with credentials, in order', () => {
-    assert.deepEqual(makeProviders(ENV).map(p => p.name), ['gemini', 'workers-ai', 'groq']);
+    const all = { ...ENV, MISTRAL_API_KEY: 'm', GROQ_API_KEY: 'q', OPENROUTER_API_KEY: 'o' };
+    // Best free models first; Workers AI last, its daily allowance is shared with avatar generation
+    assert.deepEqual(makeProviders(all).map(p => p.name), ['gemini', 'mistral', 'groq', 'openrouter', 'workers-ai']);
     assert.deepEqual(makeProviders({ CLOUDFLARE_ACCOUNT_ID: 'a', CLOUDFLARE_API_TOKEN: 'b' }).map(p => p.name), ['workers-ai']);
 });
 
@@ -92,7 +95,7 @@ test('chain: provider at its daily cap is skipped; a new day resets the count', 
 
 test('chain: every provider down is an "all providers unavailable" quota error', async () => {
     const { fetchImpl } = fakeFetch({ gemini: () => json({}, 429), workers: () => json({}, 429), groq: () => json({}, 429) });
-    const chain = new ProviderChain(makeProviders(ENV, fetchImpl), { providers: {}, attempts: {} }, () => NOW);
+    const chain = new ProviderChain(makeProviders({ ...ENV, GROQ_API_KEY: 'q' }, fetchImpl), { providers: {}, attempts: {} }, () => NOW);
     await assert.rejects(chain.run('p'), e => e.kind === 'quota' && /all providers unavailable/.test(e.message));
 });
 
@@ -115,4 +118,31 @@ test('chain: a Gemini 429 with a retry delay in the body waits only that long', 
     const state = { providers: {}, attempts: {} };
     await new ProviderChain(makeProviders(ENV, fetchImpl), state, () => NOW).run('p');
     assert.equal(state.providers.gemini.exhaustedUntil, '2026-12-06T15:00:37.000Z');
+});
+
+test('gemini tries the next model when one is overloaded', async () => {
+    let n = 0;
+    const { fetchImpl, calls } = fakeFetch({ gemini: () => (n++ === 0 ? json({ error: { code: 503 } }, 503) : geminiOk('[]')) });
+    const [gemini] = makeProviders({ GEMINI_TOKEN: 'g' }, fetchImpl);
+    assert.equal(await gemini.complete('hi'), '[]');
+    assert.deepEqual(calls.map(c => c.url.match(/models\/([^:]+):/)[1]), ['gemini-flash-latest', 'gemini-flash-lite-latest']);
+
+    const custom = fakeFetch({ gemini: () => json({}, 429) });
+    const [only] = makeProviders({ GEMINI_TOKEN: 'g', GEMINI_MODEL: 'a, b' }, custom.fetchImpl);
+    await assert.rejects(only.complete('hi'), e => e.kind === 'quota');
+    assert.deepEqual(custom.calls.map(c => c.url.match(/models\/([^:]+):/)[1]), ['a', 'b']);
+});
+
+test('mistral and openrouter use the OpenAI chat format', async () => {
+    const ok = text => json({ choices: [{ message: { content: text } }] });
+    const { fetchImpl, calls } = fakeFetch({ mistral: () => ok('m'), openrouter: () => ok('o') });
+    const [mistral, openrouter] = makeProviders({ MISTRAL_API_KEY: 'mk', OPENROUTER_API_KEY: 'ok' }, fetchImpl);
+    assert.equal(await mistral.complete('p'), 'm');
+    assert.equal(await openrouter.complete('p'), 'o');
+    assert.equal(calls[0].url, 'https://api.mistral.ai/v1/chat/completions');
+    assert.equal(calls[0].headers.authorization, 'Bearer mk');
+    assert.equal(calls[0].body.model, 'mistral-small-latest');
+    assert.deepEqual(calls[0].body.response_format, { type: 'json_object' });
+    assert.equal(calls[1].url, 'https://openrouter.ai/api/v1/chat/completions');
+    assert.match(calls[1].body.model, /:free$/);
 });

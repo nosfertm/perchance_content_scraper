@@ -1,5 +1,8 @@
 /**
- * Free text-generation providers, tried in order: Gemini -> Workers AI -> Groq.
+ * Free text-generation providers, best models first:
+ * Gemini -> Mistral -> Groq -> OpenRouter (:free models) -> Workers AI.
+ * Workers AI goes last because its daily allowance also pays for the
+ * generated avatars.
  *
  * Free limits change without notice, so the chain reacts to errors instead of
  * trusting fixed numbers: a 429 marks the provider exhausted (until
@@ -45,25 +48,41 @@ async function post(fetchImpl, name, url, headers, body) {
 }
 
 function gemini(env, fetchImpl) {
-    const model = env.GEMINI_MODEL || 'gemini-flash-latest';
+    // GEMINI_MODEL: comma-separated; an overloaded (503) or rate-limited model falls back to the next
+    const models = (env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest').split(',').map(m => m.trim()).filter(Boolean);
     const categories = ['HARASSMENT', 'HATE_SPEECH', 'SEXUALLY_EXPLICIT', 'DANGEROUS_CONTENT'];
+
+    async function ask(model, prompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_TOKEN}`;
+        const data = await post(fetchImpl, 'gemini', url, {}, {
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' },
+            safetySettings: categories.map(c => ({ category: `HARM_CATEGORY_${c}`, threshold: 'BLOCK_NONE' }))
+        });
+        const candidate = data.candidates?.[0];
+        if (data.promptFeedback?.blockReason || BLOCKED_FINISH.has(candidate?.finishReason)) {
+            throw new ProviderError('refused', `gemini: blocked (${data.promptFeedback?.blockReason || candidate?.finishReason})`);
+        }
+        const text = candidate?.content?.parts?.map(p => p.text ?? '').join('') ?? '';
+        if (!text.trim()) throw new ProviderError('error', 'gemini: empty response');
+        return text;
+    }
+
     return {
         name: 'gemini',
         dailyCap: 200,
         async complete(prompt) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_TOKEN}`;
-            const data = await post(fetchImpl, 'gemini', url, {}, {
-                contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                generationConfig: { responseMimeType: 'application/json' },
-                safetySettings: categories.map(c => ({ category: `HARM_CATEGORY_${c}`, threshold: 'BLOCK_NONE' }))
-            });
-            const candidate = data.candidates?.[0];
-            if (data.promptFeedback?.blockReason || BLOCKED_FINISH.has(candidate?.finishReason)) {
-                throw new ProviderError('refused', `gemini: blocked (${data.promptFeedback?.blockReason || candidate?.finishReason})`);
+            let lastError;
+            for (const model of models) {
+                try {
+                    return await ask(model, prompt);
+                } catch (error) {
+                    if (error.kind !== 'quota' && error.kind !== 'error') throw error;
+                    console.warn(`    gemini ${model}: ${error.message.split('\n')[0]}`);
+                    lastError = error;
+                }
             }
-            const text = candidate?.content?.parts?.map(p => p.text ?? '').join('') ?? '';
-            if (!text.trim()) throw new ProviderError('error', 'gemini: empty response');
-            return text;
+            throw lastError;
         }
     };
 }
@@ -88,17 +107,16 @@ function workersAi(env, fetchImpl) {
     };
 }
 
-function groq(env, fetchImpl) {
-    const model = env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+/** Any provider with the OpenAI chat completions API (Mistral, Groq, OpenRouter). */
+function openAiChat(fetchImpl, { name, url, key, model, dailyCap }) {
     return {
-        name: 'groq',
-        dailyCap: 500,
+        name,
+        dailyCap,
         async complete(prompt) {
-            const data = await post(fetchImpl, 'groq', 'https://api.groq.com/openai/v1/chat/completions',
-                { authorization: `Bearer ${env.GROQ_API_KEY}` },
+            const data = await post(fetchImpl, name, url, { authorization: `Bearer ${key}` },
                 { model, messages: [{ role: 'user', content: prompt }], response_format: { type: 'json_object' } });
             const text = data.choices?.[0]?.message?.content ?? '';
-            if (!text.trim()) throw new ProviderError('error', 'groq: empty response');
+            if (!text.trim()) throw new ProviderError('error', `${name}: empty response`);
             return text;
         }
     };
@@ -108,8 +126,20 @@ function groq(env, fetchImpl) {
 export function makeProviders(env, fetchImpl = fetch) {
     const providers = [];
     if (env.GEMINI_TOKEN) providers.push(gemini(env, fetchImpl));
+    if (env.MISTRAL_API_KEY) providers.push(openAiChat(fetchImpl, {
+        name: 'mistral', url: 'https://api.mistral.ai/v1/chat/completions', key: env.MISTRAL_API_KEY,
+        model: env.MISTRAL_MODEL || 'mistral-small-latest', dailyCap: 500
+    }));
+    if (env.GROQ_API_KEY) providers.push(openAiChat(fetchImpl, {
+        name: 'groq', url: 'https://api.groq.com/openai/v1/chat/completions', key: env.GROQ_API_KEY,
+        model: env.GROQ_MODEL || 'llama-3.3-70b-versatile', dailyCap: 500
+    }));
+    // Free models allow 50 requests a day (failed ones count too)
+    if (env.OPENROUTER_API_KEY) providers.push(openAiChat(fetchImpl, {
+        name: 'openrouter', url: 'https://openrouter.ai/api/v1/chat/completions', key: env.OPENROUTER_API_KEY,
+        model: env.OPENROUTER_MODEL || 'meta-llama/llama-3.3-70b-instruct:free', dailyCap: 45
+    }));
     if (env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_API_TOKEN) providers.push(workersAi(env, fetchImpl));
-    if (env.GROQ_API_KEY) providers.push(groq(env, fetchImpl));
     return providers;
 }
 
