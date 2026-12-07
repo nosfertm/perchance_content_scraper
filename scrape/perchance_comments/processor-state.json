@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-07",
-      "calls": 3,
+      "calls": 13,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -26,5 +26,7 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {}
+  "attempts": {
+    "Valchany by 459f386aa66895b89b8d": 1
+  }
 }
