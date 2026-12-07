@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { normalizeText, dedupKeys, KnownIndex, fileIdFromShareUrl, buildKnownIndex } from '../dedup.mjs';
-import { tmpDir, writeQueueFolder, writeDbFolder } from './helpers.mjs';
+import { tmpDir, writeQueueFolder, writeDbFolder, writeFile } from './helpers.mjs';
 
 test('normalizeText ignores case and whitespace', () => {
     assert.equal(normalizeText('  Hello\nWorld '), 'hello world');
@@ -53,4 +53,18 @@ test('buildKnownIndex reads database manifests and every scraper metadata entry'
 
     const withRaw = await buildKnownIndex({ queueRoot, includeRaw: true });
     assert.equal(withRaw.match({ file: 'zzz' })?.ref, 'scrape/perchance_comments/Raw/Zed by c');
+});
+
+test('buildKnownIndex skips Discarded duplicates: they are copies of a character indexed elsewhere', async () => {
+    const queueRoot = tmpDir();
+    const dir = path.join(queueRoot, 'scrape/perchance_comments/Discarded/Copy by z');
+    writeQueueFolder(dir, { name: 'Copy', author: 'z', versions: [{ fileId: 'c1', character: { roleInstruction: 'Same text' } }] });
+    writeFile(path.join(dir, '_reason.json'), JSON.stringify({ reason: 'duplicate', ref: 'scrape/perchance_comments/Raw/Orig by z' }));
+    const invalid = path.join(queueRoot, 'scrape/perchance_comments/Discarded/Bad by z');
+    writeQueueFolder(invalid, { name: 'Bad', author: 'z', versions: [{ fileId: 'b1', character: { roleInstruction: 'Bad text' } }] });
+    writeFile(path.join(invalid, '_reason.json'), JSON.stringify({ reason: 'invalid: trolling' }));
+
+    const index = await buildKnownIndex({ queueRoot });
+    assert.equal(index.match(dedupKeys({ roleInstruction: 'same text' })), null);
+    assert.equal(index.match(dedupKeys({ roleInstruction: 'bad text' }))?.by, 'role');
 });

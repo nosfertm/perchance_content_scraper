@@ -164,3 +164,28 @@ test('a folder that keeps failing goes to Manual Review after three runs', async
     assert.ok(fs.existsSync(path.join(dirs.queueRoot, 'scrape/perchance_comments/Manual Review/Ann by z/_reason.json')));
     assert.equal(fs.readdirSync(path.join(dirs.dbRoot, 'ai-character-chat/characters/sfw')).filter(n => n.startsWith('Ann')).length, 0);
 });
+
+test('an original is not discarded because its own duplicate sits in Discarded', async () => {
+    const dirs = await fixture();
+    // An earlier run kept "Ann by z" in Raw and discarded its copy
+    const copy = path.join(dirs.queueRoot, 'scrape/perchance_comments/Discarded/Ann_again by z');
+    writeQueueFolder(copy, { name: 'Ann_again', author: 'z', versions: [{ fileId: 'a9', character: { name: 'Ann', roleInstruction: 'Ann is kind.' } }] });
+    writeFile(path.join(copy, '_reason.json'), JSON.stringify({ reason: 'duplicate', ref: `${RAW}/Ann by z` }));
+    const summary = await run(options(dirs), deps());
+    assert.ok(summary.published.some(p => p.folder === 'Ann by z'));
+});
+
+test('originals wrongly discarded as duplicates of a discarded duplicate go back to Raw', async () => {
+    const dirs = await fixture();
+    const discarded = path.join(dirs.queueRoot, 'scrape/perchance_comments/Discarded');
+    fs.mkdirSync(discarded, { recursive: true });
+    fs.renameSync(path.join(dirs.queueRoot, RAW, 'Ann by z'), path.join(discarded, 'Ann by z'));
+    writeFile(path.join(discarded, 'Ann by z', '_reason.json'), JSON.stringify({ reason: 'duplicate', ref: 'scrape/perchance_comments/Discarded/Ann_again by z' }));
+    writeQueueFolder(path.join(discarded, 'Ann_again by z'), { name: 'Ann_again', author: 'z', versions: [{ fileId: 'a9', character: { name: 'Ann', roleInstruction: 'Ann is kind.' } }] });
+    writeFile(path.join(discarded, 'Ann_again by z', '_reason.json'), JSON.stringify({ reason: 'duplicate', ref: `${RAW}/Ann by z` }));
+
+    const summary = await run(options(dirs), deps());
+    assert.deepEqual(summary.restored, ['Ann by z']);
+    assert.ok(summary.published.some(p => p.folder === 'Ann by z'));
+    assert.ok(!fs.existsSync(path.join(discarded, 'Ann by z')));
+});

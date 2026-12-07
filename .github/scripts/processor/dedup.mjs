@@ -139,6 +139,9 @@ export async function buildKnownIndex({ dbRoot, queueRoot, includeRaw = false } 
         for (const folder of folders) {
             for (const name of listDirs(path.join(queueRoot, QUEUE_DIR, folder))) {
                 const ref = `${QUEUE_DIR}/${folder}/${name}`;
+                // A discarded duplicate is a copy of a character indexed where its original is;
+                // indexing it too would make that original look like a duplicate of its own copy
+                if (readJson(path.join(queueRoot, ref, '_reason.json'))?.reason === 'duplicate') continue;
                 addQueueFolder(index, path.join(queueRoot, ref), ref);
             }
         }

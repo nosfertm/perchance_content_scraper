@@ -82,6 +82,27 @@ function writeFiles(dir, files) {
     }
 }
 
+/** Moves back to Raw the Discarded folders whose duplicate ref is itself a discarded duplicate. */
+function restoreWrongDuplicates(queueRoot) {
+    const discardedDir = path.join(queueRoot, QUEUE_DIR, 'Discarded');
+    const rawDir = path.join(queueRoot, RAW_DIR);
+    if (!fs.existsSync(discardedDir)) return [];
+    const reasonOf = dir => { try { return readJson(path.join(dir, '_reason.json')); } catch { return null; } };
+    const restored = [];
+    for (const name of fs.readdirSync(discardedDir)) {
+        const reason = reasonOf(path.join(discardedDir, name));
+        const prefix = `${QUEUE_DIR}/Discarded/`;
+        if (reason?.reason !== 'duplicate' || !reason.ref?.startsWith(prefix)) continue;
+        if (reasonOf(path.join(discardedDir, reason.ref.slice(prefix.length)))?.reason !== 'duplicate') continue;
+        if (fs.existsSync(path.join(rawDir, name))) continue;
+        fs.mkdirSync(rawDir, { recursive: true });
+        fs.renameSync(path.join(discardedDir, name), path.join(rawDir, name));
+        fs.rmSync(path.join(rawDir, name, '_reason.json'), { force: true });
+        restored.push(name);
+    }
+    return restored;
+}
+
 /** Grey placeholder used instead of a generated avatar in dry runs. */
 const placeholderImage = () => sharp({ create: { width: 256, height: 256, channels: 3, background: '#888' } }).png().toBuffer();
 
@@ -95,8 +116,13 @@ export async function run(options, deps = {}) {
     const rawRoot = path.join(queueRoot, RAW_DIR);
     const stateFile = path.join(queueRoot, STATE_FILE);
     const state = loadState(stateFile);
-    const summary = { published: [], discarded: [], manualReview: [], quarantine: [], pending: 0, remaining: 0, newTags: 0, providers: {} };
+    const summary = { restored: [], published: [], discarded: [], manualReview: [], quarantine: [], pending: 0, remaining: 0, newTags: 0, providers: {} };
     const moves = [];   // { folder, kind, reason, ref?, provider? }
+
+    // 0. Before the fix in dedup.mjs, an original could be discarded as a duplicate of its own
+    // discarded copy (ref -> a Discarded duplicate): those go back to Raw
+    summary.restored = restoreWrongDuplicates(queueRoot);
+    if (summary.restored.length) console.log(`Restored ${summary.restored.length} originals discarded as duplicates of duplicates`);
 
     // 1. Pre-filter all of Raw (no AI)
     const known = await buildKnownIndex({ dbRoot, queueRoot, includeRaw: false });

@@ -48,8 +48,9 @@ async function post(fetchImpl, name, url, headers, body) {
 }
 
 function gemini(env, fetchImpl) {
-    // GEMINI_MODEL: comma-separated; an overloaded (503) or rate-limited model falls back to the next
-    const models = (env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest').split(',').map(m => m.trim()).filter(Boolean);
+    // GEMINI_MODEL: comma-separated; an overloaded (503), slow or rate-limited model falls back to the
+    // next. Flash-Lite first: Flash timed out on the batch prompt in the first runs (2026-12-07)
+    const models = (env.GEMINI_MODEL || 'gemini-flash-lite-latest,gemini-flash-latest').split(',').map(m => m.trim()).filter(Boolean);
     const categories = ['HARASSMENT', 'HATE_SPEECH', 'SEXUALLY_EXPLICIT', 'DANGEROUS_CONTENT'];
 
     async function ask(model, prompt) {
@@ -132,12 +133,12 @@ export function makeProviders(env, fetchImpl = fetch) {
     }));
     if (env.GROQ_API_KEY) providers.push(openAiChat(fetchImpl, {
         name: 'groq', url: 'https://api.groq.com/openai/v1/chat/completions', key: env.GROQ_API_KEY,
-        model: env.GROQ_MODEL || 'llama-3.3-70b-versatile', dailyCap: 500
+        model: env.GROQ_MODEL || 'openai/gpt-oss-120b', dailyCap: 500
     }));
-    // Free models allow 50 requests a day (failed ones count too)
+    // Free models allow 50 requests a day (failed ones count too); openrouter/free picks an available free model
     if (env.OPENROUTER_API_KEY) providers.push(openAiChat(fetchImpl, {
         name: 'openrouter', url: 'https://openrouter.ai/api/v1/chat/completions', key: env.OPENROUTER_API_KEY,
-        model: env.OPENROUTER_MODEL || 'meta-llama/llama-3.3-70b-instruct:free', dailyCap: 45
+        model: env.OPENROUTER_MODEL || 'openrouter/free', dailyCap: 45
     }));
     if (env.CLOUDFLARE_ACCOUNT_ID && env.CLOUDFLARE_API_TOKEN) providers.push(workersAi(env, fetchImpl));
     return providers;

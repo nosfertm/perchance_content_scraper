@@ -43,7 +43,7 @@ test('gemini request asks for JSON with safety filters off', async () => {
     const { fetchImpl, calls } = fakeFetch({ gemini: () => geminiOk('[]') });
     const [gemini] = makeProviders({ GEMINI_TOKEN: 'g' }, fetchImpl);
     assert.equal(await gemini.complete('hi'), '[]');
-    assert.match(calls[0].url, /models\/gemini-flash-latest:generateContent\?key=g$/);
+    assert.match(calls[0].url, /models\/gemini-flash-lite-latest:generateContent\?key=g$/);
     assert.equal(calls[0].body.generationConfig.responseMimeType, 'application/json');
     assert.ok(calls[0].body.safetySettings.every(s => s.threshold === 'BLOCK_NONE'));
 });
@@ -125,7 +125,7 @@ test('gemini tries the next model when one is overloaded', async () => {
     const { fetchImpl, calls } = fakeFetch({ gemini: () => (n++ === 0 ? json({ error: { code: 503 } }, 503) : geminiOk('[]')) });
     const [gemini] = makeProviders({ GEMINI_TOKEN: 'g' }, fetchImpl);
     assert.equal(await gemini.complete('hi'), '[]');
-    assert.deepEqual(calls.map(c => c.url.match(/models\/([^:]+):/)[1]), ['gemini-flash-latest', 'gemini-flash-lite-latest']);
+    assert.deepEqual(calls.map(c => c.url.match(/models\/([^:]+):/)[1]), ['gemini-flash-lite-latest', 'gemini-flash-latest']);
 
     const custom = fakeFetch({ gemini: () => json({}, 429) });
     const [only] = makeProviders({ GEMINI_TOKEN: 'g', GEMINI_MODEL: 'a, b' }, custom.fetchImpl);
@@ -144,7 +144,11 @@ test('mistral and openrouter use the OpenAI chat format', async () => {
     assert.equal(calls[0].body.model, 'mistral-small-latest');
     assert.deepEqual(calls[0].body.response_format, { type: 'json_object' });
     assert.equal(calls[1].url, 'https://openrouter.ai/api/v1/chat/completions');
-    assert.match(calls[1].body.model, /:free$/);
+    assert.equal(calls[1].body.model, 'openrouter/free');
+
+    const groq = fakeFetch({ groq: () => ok('g') });
+    await makeProviders({ GROQ_API_KEY: 'q' }, groq.fetchImpl)[0].complete('p');
+    assert.equal(groq.calls[0].body.model, 'openai/gpt-oss-120b');
 });
 
 test('selectProviders keeps only the requested provider', () => {
