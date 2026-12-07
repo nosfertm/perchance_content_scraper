@@ -23,14 +23,19 @@ export function decideDestination(analysis, imageNsfw) {
     return { kind: 'publish', rating: analysis.rating === 'nsfw' || imageNsfw === true ? 'nsfw' : 'sfw' };
 }
 
-/** Tags of known categories only, under the canonical category name; Rating is the folder's job. */
+// Placeholder answers the AI gives instead of leaving a category out
+const PLACEHOLDER_TAGS = new Set(['unspecified', 'unknown', 'none', 'n/a', 'na', 'not specified']);
+
+/** Tags of known categories only, under the canonical category name, without placeholders; Rating is the folder's job. */
 export function filterCategories(categories, knownCategories) {
     const canonical = new Map(knownCategories.map(name => [name.toLowerCase(), name]));
     const result = {};
     for (const [name, value] of Object.entries(categories ?? {})) {
         const category = canonical.get(name.trim().toLowerCase());
         if (!category || category === 'Rating') continue;
-        const tags = [].concat(value ?? []).filter(tag => typeof tag === 'string' && tag.trim()).map(tag => tag.trim());
+        const tags = [].concat(value ?? [])
+            .filter(tag => typeof tag === 'string' && tag.trim() && !PLACEHOLDER_TAGS.has(tag.trim().toLowerCase()))
+            .map(tag => tag.trim());
         if (tags.length) result[category] = [...new Set(tags)];
     }
     return result;

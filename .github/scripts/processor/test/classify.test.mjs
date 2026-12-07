@@ -135,3 +135,7 @@ test('one unusable answer does not stop the rest of the run', async () => {
     assert.deepEqual(results.get('F0 by x'), { pending: true });
     assert.equal(results.get('F5 by x').analysis.charState, 'valid');
 });
+
+test('buildPrompt tells the AI to leave out categories instead of using Unspecified', () => {
+    assert.match(buildPrompt([entry(0)], []), /Leave a category out[^\n]*never use "Unspecified"/);
+});

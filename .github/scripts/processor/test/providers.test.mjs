@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { loadState, saveState } from '../state.mjs';
-import { ProviderError, makeProviders, ProviderChain } from '../providers.mjs';
+import { ProviderError, makeProviders, selectProviders, ProviderChain } from '../providers.mjs';
 import { tmpDir } from './helpers.mjs';
 
 const ENV = { GEMINI_TOKEN: 'g', CLOUDFLARE_ACCOUNT_ID: 'acc', CLOUDFLARE_API_TOKEN: 'cf' };
@@ -145,4 +145,12 @@ test('mistral and openrouter use the OpenAI chat format', async () => {
     assert.deepEqual(calls[0].body.response_format, { type: 'json_object' });
     assert.equal(calls[1].url, 'https://openrouter.ai/api/v1/chat/completions');
     assert.match(calls[1].body.model, /:free$/);
+});
+
+test('selectProviders keeps only the requested provider', () => {
+    const providers = makeProviders({ ...ENV, GROQ_API_KEY: 'q' });
+    assert.deepEqual(selectProviders(providers, 'groq').map(p => p.name), ['groq']);
+    assert.deepEqual(selectProviders(providers, '').map(p => p.name), ['gemini', 'groq', 'workers-ai']);
+    assert.deepEqual(selectProviders(providers, 'all').length, 3);
+    assert.throws(() => selectProviders(providers, 'mistral'), /mistral.*available: gemini, groq, workers-ai/);
 });

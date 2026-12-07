@@ -93,6 +93,7 @@ export function buildPrompt(entries, categoriesSummary) {
    - Use multiple tags from each category as needed; prefer the listed tags.
    - Categories marked required must always be present. Categories marked nsfw_only apply only to NSFW characters.
    - You may create a new tag inside a listed category when no listed tag fits. Do not create categories.
+   - Leave a category out when nothing about the character fits it; never use "Unspecified", "Unknown", "None" or similar placeholder tags.
 8. imagePrompt: one English sentence describing the character's appearance for an image generator (gender, species, hair, clothes, art style).
 
 ### ATTENTION

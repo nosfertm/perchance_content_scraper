@@ -104,3 +104,8 @@ test('built folders pass the sync validation, unicode names included', () => {
     assert.equal(dexie.formatName, 'dexie');
     assert.equal(dexie.data.data[0].rows[0].name, 'Sir Knight');
 });
+
+test('filterCategories drops placeholder tags like Unspecified', () => {
+    assert.deepEqual(filterCategories({ Species: ['Unspecified'], Personality: ['Kind', 'unknown', 'N/A', 'None'] }, ['Species', 'Personality']),
+        { Personality: ['Kind'] });
+});

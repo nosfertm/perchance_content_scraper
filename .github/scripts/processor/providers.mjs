@@ -143,6 +143,14 @@ export function makeProviders(env, fetchImpl = fetch) {
     return providers;
 }
 
+/** Only the named provider ('' or 'all': every one), for testing a single key. */
+export function selectProviders(providers, name) {
+    if (!name || name === 'all') return providers;
+    const selected = providers.filter(p => p.name === name);
+    if (!selected.length) throw new Error(`provider ${name} has no key; available: ${providers.map(p => p.name).join(', ')}`);
+    return selected;
+}
+
 const utcDay = date => date.toISOString().slice(0, 10);
 const nextUtcMidnight = date => new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() + 1));
 

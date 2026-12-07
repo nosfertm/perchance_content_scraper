@@ -24,6 +24,11 @@ on:
         description: 'Dry run (no uploads, no commits)'
         type: boolean
         default: true
+      provider:
+        description: 'Only this AI provider (to test a key)'
+        type: choice
+        default: all
+        options: [all, gemini, mistral, groq, openrouter, workers-ai]
 
 permissions:
   contents: read
@@ -41,6 +46,7 @@ jobs:
     env:
       DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
       BATCH_SIZE: ${{ inputs.batch_size || 25 }}
+      PROVIDER: ${{ inputs.provider || 'all' }}
 
     steps:
       # Scripts (main)
@@ -91,7 +97,7 @@ jobs:
           FREEIMAGE_TOKEN: ${{ secrets.FREEIMAGE_TOKEN }}
         run: |
           node .github/scripts/processor/process-raw.mjs --queue=queue --db=db \
-            --batch-size="$BATCH_SIZE" --summary=summary.json \
+            --batch-size="$BATCH_SIZE" --provider="$PROVIDER" --summary=summary.json \
             $([ "$DRY_RUN" = "true" ] && echo --dry-run)
 
       # Keeps the issue templates in step with categories.json, so the

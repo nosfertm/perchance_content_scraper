@@ -15,7 +15,7 @@
  *
  * Usage:
  *   node .github/scripts/processor/process-raw.mjs --queue=<dir> --db=<dir>
- *        [--batch-size=25] [--per-call=5] [--dry-run] [--summary=<file.json>]
+ *        [--batch-size=25] [--per-call=5] [--provider=<name>] [--dry-run] [--summary=<file.json>]
  *
  * Environment: GEMINI_TOKEN, MISTRAL_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY,
  * CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (and *_MODEL overrides, see
@@ -33,7 +33,7 @@ import sharp from 'sharp';
 import { QUEUE_DIR, buildKnownIndex } from './dedup.mjs';
 import { RAW_DIR, readRawFolder, listRawFolders } from './raw.mjs';
 import { loadState, saveState } from './state.mjs';
-import { makeProviders, ProviderChain } from './providers.mjs';
+import { makeProviders, selectProviders, ProviderChain } from './providers.mjs';
 import { summarizeCategories, classifyEntries } from './classify.mjs';
 import { fetchImage, uploadFreeimage, generateAvatar, resolveAvatar, replaceDataImages, stripDataImages } from './images.mjs';
 import { classifyImage } from './nsfw.mjs';
@@ -86,7 +86,7 @@ function writeFiles(dir, files) {
 const placeholderImage = () => sharp({ create: { width: 256, height: 256, channels: 3, background: '#888' } }).png().toBuffer();
 
 /**
- * options: { queueRoot, dbRoot, batchSize, perCall, dryRun, summaryFile, env, now, syncScript }
+ * options: { queueRoot, dbRoot, batchSize, perCall, provider, dryRun, summaryFile, env, now, syncScript }
  * deps (all optional, for tests): { providers, fetchImpl, fetchImage, generate, upload, classifyImage }
  */
 export async function run(options, deps = {}) {
@@ -122,7 +122,8 @@ export async function run(options, deps = {}) {
     const categoriesFile = path.join(dbRoot, 'categories.json');
     let categoriesJson = readJson(categoriesFile);
     const knownCategories = categoriesJson.map(c => c.name);
-    const providers = deps.providers ?? (env.PROCESSOR_FAKE_AI === '1' ? [fakeProvider] : makeProviders(env, fetchImpl));
+    const providers = deps.providers
+        ?? (env.PROCESSOR_FAKE_AI === '1' ? [fakeProvider] : selectProviders(makeProviders(env, fetchImpl), options.provider));
     console.log(`AI providers: ${providers.map(p => p.name).join(', ') || 'none'}`);
     const chain = new ProviderChain(providers, state, now);
     const results = batch.length
@@ -266,6 +267,7 @@ function parseArgs(argv) {
         dbRoot: path.resolve(args.db),
         batchSize: Number(args['batch-size'] ?? 25),
         perCall: Number(args['per-call'] ?? 5),
+        provider: typeof args.provider === 'string' ? args.provider : '',
         dryRun: args['dry-run'] === true || args['dry-run'] === 'true',
         summaryFile: args.summary ? path.resolve(args.summary) : null
     };
