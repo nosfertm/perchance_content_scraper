@@ -42,7 +42,8 @@ async function post(fetchImpl, name, url, headers, body) {
         const retryAfter = Number(response.headers.get('retry-after')) || parseFloat(retryDelay) || undefined;
         throw new ProviderError('quota', `${name}: 429`, { retryAfter });
     }
-    if (response.status === 401 || response.status === 403) throw new ProviderError('auth', `${name}: ${response.status}`);
+    // 402: the key works but the account has no API plan (Mistral without billing)
+    if ([401, 402, 403].includes(response.status)) throw new ProviderError('auth', `${name}: ${response.status}`);
     if (!response.ok) throw new ProviderError('error', `${name}: HTTP ${response.status} ${(await response.text()).slice(0, 200)}`);
     return response.json();
 }

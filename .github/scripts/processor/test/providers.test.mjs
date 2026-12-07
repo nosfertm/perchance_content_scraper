@@ -158,3 +158,11 @@ test('selectProviders keeps only the requested provider', () => {
     assert.deepEqual(selectProviders(providers, 'all').length, 3);
     assert.throws(() => selectProviders(providers, 'mistral'), /mistral.*available: gemini, groq, workers-ai/);
 });
+
+test('chain: a key without billing (402) is skipped for the run like an invalid key', async () => {
+    const { fetchImpl, calls } = fakeFetch({ gemini: () => json({}, 402), workers: () => workersOk('ok') });
+    const chain = new ProviderChain(makeProviders(ENV, fetchImpl), { providers: {}, attempts: {} }, () => NOW);
+    await chain.run('p');
+    await chain.run('p');
+    assert.equal(calls.filter(c => c.name === 'gemini').length, 1);
+});
