@@ -38,6 +38,8 @@ import StealthPlugin from 'puppeteer-extra-plugin-stealth';
 import path, { dirname } from 'path';
 import crypto from 'crypto';
 import { promises as fs } from 'fs';
+import zlib from 'zlib';
+import { buildKnownIndex, dedupKeys, isKnownShare } from './processor/dedup.mjs';
 
 // Use stealth plugin to avoid detection
 puppeteer.use(StealthPlugin());
@@ -305,46 +307,19 @@ async function createOrUpdateFile(filePath, content, message, append = false, lo
 /*                             DUPLICATE HANDLING                             */
 /* -------------------------------------------------------------------------- */
 
-async function getLinksFromIndex() {
-    try {
-        // Read the JSON file using the 
-        const indexPath = path.join("ai-character-chat", "characters", 'index.json');
-        let indexData;
-
-        try {
-            const content = await fs.readFile(indexPath, 'utf-8');
-            indexData = JSON.parse(content);
-        } catch (error) {
-            console.error(`Error in readJson for file ${indexPath}:`, error);
-            throw error;
-        }
-
-        // Create an array to store all the links
-        const extractedLinks = [];
-        let linkInfo = {};
-
-        // Loop through each entry in the index file
-        for (const entry of indexData) {
-            if (entry.manifest) {
-                // Populate the object with all required information
-                linkInfo = {
-                    path: entry.path || "",                                    // Character path
-                    name: entry.manifest.name || "",                       // Character name
-                    shareUrl: entry.manifest.shareUrl || "",               // Share URL
-                    authorId: entry.manifest.authorId || "",               // Author ID
-                    shareLinkFileHash: entry.manifest.shareLinkFileHash || "" // File hash
-                }
-            };
-
-            extractedLinks.push(linkInfo);
-        }
-
-        return extractedLinks;
-
-    } catch (error) {
-        console.error('Error reading or processing index.json:', error);
-        throw error;
-    }
+/**
+ * Index of the characters already known: the database repo (DB_ROOT) and every
+ * scraper queue folder, Raw included (QUEUE_ROOT, a checkout of the target
+ * branch). See processor/dedup.mjs.
+ */
+async function loadKnownIndex() {
+    const index = await buildKnownIndex({
+        dbRoot: process.env.DB_ROOT,
+        queueRoot: process.env.QUEUE_ROOT,
+        includeRaw: true
+    });
+    console.log(`Known characters: ${index.size}`);
+    return index;
 }
 
 /**
@@ -370,53 +345,13 @@ async function calculateFileHash(fileBuffer, algorithm = 'sha256') {
 }
 
 
-// Function to check for duplicate links and update counters
-function checkForDuplicateLinks(characterLinks, existingLinks) {
-    // Array to store unique links
-    const uniqueLinks = [];
-    // Counter for duplicate links found
-    let duplicateCount = 0;
-
-    // Check each character link against existing links
+/** Splits a message's links into the ones not seen yet and the count of known ones (by share file id). */
+function checkForDuplicateLinks(characterLinks, knownIndex) {
+    const uniqueLinks = characterLinks.filter(charInfo => !isKnownShare(knownIndex, { fileId: charInfo.fileId }));
     for (const charInfo of characterLinks) {
-        // Get file hash from the link (if exists)
-        const fileHash = charInfo.fileId || "";
-
-        // Check if link exists in existingLinks
-        const isDuplicate = existingLinks.some(existing =>
-            (existing.shareUrl === charInfo.link) ||
-            (existing.shareLinkFileHash === fileHash)
-        );
-
-        if (isDuplicate) {
-            // Increment duplicate counter
-            console.log(`       Duplicate link found for ${charInfo.character}: ${charInfo.link}.`);
-            duplicateCount++;
-        } else {
-            // Add to unique links array if not a duplicate
-            uniqueLinks.push(charInfo);
-        }
+        if (!uniqueLinks.includes(charInfo)) console.log(`       Duplicate link found for ${charInfo.character}: ${charInfo.link}.`);
     }
-
-    return {
-        uniqueLinks,      // Links that aren't duplicates
-        duplicateCount    // Number of duplicates found
-    };
-}
-
-
-// Function to check if a file hash already exists in the links array
-function checkForDuplicateHash(existingLinks, fileHash) {
-    // Return false if no hash provided
-    if (!fileHash) return false;
-
-    // Check if hash exists in existingLinks
-    const isDuplicate = existingLinks.some(existing =>
-        existing && existing.shareLinkFileHash &&
-        existing.shareLinkFileHash === fileHash
-    );
-
-    return isDuplicate;
+    return { uniqueLinks, duplicateCount: characterLinks.length - uniqueLinks.length };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -571,7 +506,7 @@ async function createMetadata(characterInfo, message, fileId, charName, folderNa
  * @param {Object} message - Original message
  * @returns {Object} Directory and character information for metadata
  */
-async function saveCharacterData(characterInfo, message, existingLinks) {
+async function saveCharacterData(characterInfo, message, knownIndex) {
     console.log("\n");
     console.log("       --------------------");
     console.log(`       Processing character!`);
@@ -606,8 +541,15 @@ async function saveCharacterData(characterInfo, message, existingLinks) {
             // Calculate file hash
             const fileHash = await calculateFileHash(fileBuffer);
 
-            if (checkForDuplicateHash(existingLinks, fileHash)) {
-                console.log(`           Duplicate file hash found for: ${charName}`);
+            // Same file, or the same character shared again (new file, same roleInstruction)
+            let roleInstruction = null;
+            try {
+                roleInstruction = JSON.parse(zlib.gunzipSync(fileBuffer).toString('utf8'))?.addCharacter?.roleInstruction ?? null;
+            } catch {
+                // Unreadable share: saved anyway, the processor discards it
+            }
+            if (isKnownShare(knownIndex, { fileId, fileHash, roleInstruction })) {
+                console.log(`           Duplicate character found for: ${charName}`);
                 return null;
             }
 
@@ -641,6 +583,9 @@ async function saveCharacterData(characterInfo, message, existingLinks) {
             }
 
             console.log('           Successfully processed all character files!\n');
+
+            // Later links in this run are checked against this one too
+            knownIndex.add(dedupKeys({ fileId, fileHash, roleInstruction, name: charName, author: authorName }), dirName);
 
             return {
                 path: dirName || "",                                    // Character path
@@ -678,7 +623,7 @@ async function processMessages(fullProcessing = false) {
     console.log('Starting message processing...');
     console.log(`Processing mode: ${fullProcessing ? 'FULL' : 'AUTOMATIC'}`);
     const lastProcessed = await getLastProcessedState();
-    const existingLinks = await getLinksFromIndex();
+    const knownIndex = await loadKnownIndex();
     const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
     for (const channel of CONFIG.channels) {
@@ -742,12 +687,12 @@ async function processMessages(fullProcessing = false) {
                     // Check for duplicates and get unique links
                     const { uniqueLinks, duplicateCount } = checkForDuplicateLinks(
                         characterLinks,
-                        existingLinks
+                        knownIndex
                     );
 
                     // Increase the counter for duplicated characters
-                    lastProcessed[channel].duplicatedCharacterLink_Total + duplicateCount;
-                    lastProcessed[channel].duplicatedCharacterLink_lastRun + duplicateCount;
+                    lastProcessed[channel].duplicatedCharacterLink_Total += duplicateCount;
+                    lastProcessed[channel].duplicatedCharacterLink_lastRun += duplicateCount;
 
                     // Log found duplicates
                     if (characterLinks.length !== uniqueLinks.length) {
@@ -770,10 +715,8 @@ async function processMessages(fullProcessing = false) {
 
                         // Process only unique characters
                         for (const charInfo of uniqueLinks) {
-                            newLink = await saveCharacterData(charInfo, message, existingLinks);
-                            // Add new links to the existing links array for duplicate checking
+                            newLink = await saveCharacterData(charInfo, message, knownIndex);
                             if (newLink) {
-                                existingLinks.push(newLink);
 
                                 // Save the new link to a json file
                                 await createOrUpdateFile(

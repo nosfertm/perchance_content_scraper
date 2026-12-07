@@ -69,6 +69,12 @@ export class KnownIndex {
     get size() { return this.#refs.size; }
 }
 
+/** True when a share is already known by content; a name + author match alone is a new version. */
+export function isKnownShare(index, { fileId, fileHash, roleInstruction }) {
+    const found = index.match(dedupKeys({ fileId, fileHash, roleInstruction }));
+    return !!found && CONTENT_KEYS.includes(found.by);
+}
+
 const listDirs = dir => fs.existsSync(dir)
     ? fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()
     : [];

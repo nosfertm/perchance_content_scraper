@@ -18,24 +18,40 @@ on:
 permissions:
   contents: write  # Allows pushing commits
   pull-requests: write  # Allows creating and modifying PRs
-  
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    
+
     # Adds concurrency to prevent simultaneous runs
+    # Shared with the processor: only one of them writes to perchance_comments at a time
     concurrency:
-      group: scrape-comments
+      group: perchance-comments-writer
       cancel-in-progress: false    # Prevents new jobs from starting while current one is running
-    
+
     steps:
-      - uses: actions/checkout@v4
+      # Scripts (main)
+      - uses: actions/checkout@v7
+
+      # Queue folders, read for duplicate checks (the scraper writes through the API)
+      - name: Checkout queue
+        uses: actions/checkout@v7
         with:
-          ref: ${{ env.TARGET_BRANCH }}
-      
-      - uses: actions/setup-node@v4
+          ref: perchance_comments
+          path: queue
+          sparse-checkout: scrape/perchance_comments
+
+      # Published characters, read for duplicate checks
+      - name: Checkout character database
+        uses: actions/checkout@v7
         with:
-          node-version: '20'
+          repository: nosfertm/perchance-character-database
+          path: db
+          sparse-checkout: ai-character-chat/characters
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
 
       - name: Install Puppeteer system dependencies
         run: |
@@ -72,22 +88,12 @@ jobs:
           }' > package.json
 
       - run: npm install
-        
+
       - name: Run Scraper
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_BRANCH: perchance_comments
+          QUEUE_ROOT: queue
+          DB_ROOT: db
           FULL_PROCESSING: ${{ github.event.inputs.processing_mode == 'full' }}
         run: node .github/scripts/perchance_comment_scraper.js
-
-      - name: Trigger Processor
-        uses: actions/github-script@v6
-        with:
-          github-token: ${{ secrets.PAT_GITHUB_ACTIONS }}
-          script: |
-            await github.rest.actions.createWorkflowDispatch({
-              owner: 'nosfertm',
-              repo: 'perchance_content_scraper',
-              workflow_id: 'process-scraped-characters.yaml',
-              ref: '${{ github.ref }}'
-            })
