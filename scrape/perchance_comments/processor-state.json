@@ -1,0 +1,15 @@
+{
+  "providers": {
+    "gemini": {
+      "day": "2026-12-07",
+      "calls": 0,
+      "exhaustedUntil": null
+    },
+    "workers-ai": {
+      "day": "2026-12-07",
+      "calls": 2,
+      "exhaustedUntil": null
+    }
+  },
+  "attempts": {}
+}
