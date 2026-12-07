@@ -140,3 +140,27 @@ test('unicode folder names are published intact', async () => {
     const folder = readFolders(dirs.dbRoot).find(f => f.folder === ami.path);
     assert.deepEqual(folder.errors, []);
 });
+
+test('an embedded avatar is uploaded once', async () => {
+    const dirs = await fixture();
+    const d = deps();
+    const summary = await run(options(dirs), d);
+    assert.equal(summary.published.length, 2);
+    assert.equal(d.uploads, 2);
+});
+
+test('a folder that keeps failing goes to Manual Review after three runs', async () => {
+    const dirs = await fixture();
+    // No share link: the sync would reject the folder (empty shareUrl)
+    const meta = path.join(dirs.queueRoot, RAW, 'Ann by z', 'metadata.json');
+    fs.writeFileSync(meta, JSON.stringify(JSON.parse(fs.readFileSync(meta, 'utf8')).map(m => ({ ...m, link: '' }))));
+    for (const attempt of [1, 2]) {
+        const summary = await run(options(dirs), deps());
+        assert.ok(fs.existsSync(path.join(dirs.queueRoot, RAW, 'Ann by z')), `run ${attempt}`);
+        assert.deepEqual(summary.manualReview, []);
+    }
+    const summary = await run(options(dirs), deps());
+    assert.deepEqual(summary.manualReview.map(m => m.folder), ['Ann by z']);
+    assert.ok(fs.existsSync(path.join(dirs.queueRoot, 'scrape/perchance_comments/Manual Review/Ann by z/_reason.json')));
+    assert.equal(fs.readdirSync(path.join(dirs.dbRoot, 'ai-character-chat/characters/sfw')).filter(n => n.startsWith('Ann')).length, 0);
+});

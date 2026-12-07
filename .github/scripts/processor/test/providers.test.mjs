@@ -108,3 +108,11 @@ test('chain: server error tries the next provider', async () => {
     const chain = new ProviderChain(makeProviders(ENV, fetchImpl), { providers: {}, attempts: {} }, () => NOW);
     assert.equal((await chain.run('p')).provider, 'workers-ai');
 });
+
+test('chain: a Gemini 429 with a retry delay in the body waits only that long', async () => {
+    const body = { error: { code: 429, details: [{ '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '37s' }] } };
+    const { fetchImpl } = fakeFetch({ gemini: () => json(body, 429), workers: () => workersOk('ok') });
+    const state = { providers: {}, attempts: {} };
+    await new ProviderChain(makeProviders(ENV, fetchImpl), state, () => NOW).run('p');
+    assert.equal(state.providers.gemini.exhaustedUntil, '2026-12-06T15:00:37.000Z');
+});

@@ -41,7 +41,7 @@ import {
 } from './folder.mjs';
 
 const STATE_FILE = `${QUEUE_DIR}/processor-state.json`;
-const MAX_AVATAR_ATTEMPTS = 3;
+const MAX_ATTEMPTS = 3;
 const TARGETS = { discarded: 'Discarded', 'manual-review': 'Manual Review', quarantine: 'Quarantine' };
 const SUMMARY_KEYS = { discarded: 'discarded', 'manual-review': 'manualReview', quarantine: 'quarantine' };
 
@@ -50,9 +50,9 @@ const fakeProvider = {
     name: 'fake',
     dailyCap: Infinity,
     async complete(prompt) {
-        const ids = [...prompt.matchAll(/"id": (\d+)/g)].map(m => Number(m[1]));
-        return JSON.stringify(ids.map(id => ({
-            id, rating: 'sfw', charState: 'valid', needsManualReview: false,
+        const sent = [...prompt.matchAll(/"id": (\d+),\s*"name": ("(?:[^"\\]|\\.)*")/g)].map(m => ({ id: Number(m[1]), name: JSON.parse(m[2]) }));
+        return JSON.stringify(sent.map(({ id, name }) => ({
+            id, name, rating: 'sfw', charState: 'valid', needsManualReview: false,
             description: 'Stub description.', stateReason: null, categories: {}, imagePrompt: 'a portrait'
         })));
     }
@@ -141,6 +141,18 @@ export async function run(options, deps = {}) {
     const newTags = [];
     const created = [];   // { entry, rating, folderName, categories, provider, files }
 
+    // A character that fails MAX_ATTEMPTS runs goes to Manual Review, so it
+    // cannot keep spending AI calls or block the head of the queue
+    const fail = (entry, why) => {
+        const attempts = state.attempts[entry.folder] = (state.attempts[entry.folder] ?? 0) + 1;
+        if (attempts >= MAX_ATTEMPTS) {
+            moves.push({ folder: entry.folder, kind: 'manual-review', reason: `failed ${attempts} runs: ${why}` });
+        } else {
+            console.warn(`  ${entry.folder}: ${why} (attempt ${attempts}), stays in Raw`);
+            summary.pending++;
+        }
+    };
+
     for (const entry of batch) {
         const result = results.get(entry.folder);
         if (!result || result.pending) { summary.pending++; continue; }
@@ -154,19 +166,20 @@ export async function run(options, deps = {}) {
             if (first.kind !== 'publish') { moves.push({ folder: entry.folder, kind: first.kind, reason: first.reason, provider }); continue; }
 
             const avatar = await resolveAvatar(entry.character, analysis.imagePrompt, env, avatarDeps);
-            const embeddedOk = !avatar.retry && await replaceDataImages(entry.character, upload);
+            // The avatar is already uploaded (or replaced by a generated one): only the other images are left
+            if (!avatar.retry) entry.character.avatar = { ...entry.character.avatar, url: avatar.publicUrl };
+            const embeddedOk = !avatar.retry && await replaceDataImages(entry.data, upload);
             if (avatar.retry || !embeddedOk) {
                 const attempts = state.attempts[entry.folder] = (state.attempts[entry.folder] ?? 0) + 1;
-                if (attempts < MAX_AVATAR_ATTEMPTS) {
+                if (attempts < MAX_ATTEMPTS) {
                     console.warn(`  ${entry.folder}: no usable avatar/image upload (attempt ${attempts}), stays in Raw`);
                     summary.pending++;
                     continue;
                 }
-                console.warn(`  ${entry.folder}: publishing without avatar after ${attempts} attempts`);
+                console.warn(`  ${entry.folder}: publishing without the missing images after ${attempts} attempts`);
             }
-            if (!avatar.retry) entry.character.avatar = { ...entry.character.avatar, url: avatar.publicUrl };
             // Whatever upload still failed is dropped rather than committed as base64
-            stripDataImages(entry.character);
+            stripDataImages(entry.data);
 
             let nsfw = null;
             if (!avatar.retry) {
@@ -188,11 +201,11 @@ export async function run(options, deps = {}) {
         } catch (error) {
             console.error(`  ${entry.folder}: ${error.stack || error}`);
             if (target) fs.rmSync(target, { recursive: true, force: true });
-            summary.pending++;
+            fail(entry, error.message);
         }
     }
 
-    // 4. Same validation as the sync; a folder it would reject goes back to Raw
+    // 4. Same validation as the sync; a folder it would reject is not published
     const syncScript = options.syncScript ?? path.join(dbRoot, '.github/scripts/sync-characters.mjs');
     const { readFolders } = await import(pathToFileURL(syncScript).href);
     const checkRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'processor-check-'));
@@ -204,9 +217,8 @@ export async function run(options, deps = {}) {
     for (const item of created) {
         const folderPath = `${CHARACTERS_DIR}/${item.rating}/${item.folderName}`;
         if (invalid.has(folderPath)) {
-            console.error(`  ${item.entry.folder}: rejected by the sync validation (${invalid.get(folderPath).join('; ')}), stays in Raw`);
             fs.rmSync(path.join(dbRoot, folderPath), { recursive: true, force: true });
-            summary.pending++;
+            fail(item.entry, `rejected by the sync validation (${invalid.get(folderPath).join('; ')})`);
             continue;
         }
         newTags.push(...newTagsFor(mergeTags(categoriesJson, newTags), item.categories, item.rating));

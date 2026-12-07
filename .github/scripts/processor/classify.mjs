@@ -11,6 +11,7 @@
  * are allowed.
  */
 import { ProviderError } from './providers.mjs';
+import { normalizeText } from './dedup.mjs';
 
 const FIELD_LIMITS = { roleInstruction: 6000, reminderMessage: 1000, userRole: 1000, firstMessage: 1000 };
 
@@ -56,8 +57,10 @@ export function summarizeCategories(categoriesJson, manifests, perCategory = 40)
 }
 
 /** The text the AI sees for one character. */
+const characterName = character => character.name || 'Character';
+
 function characterPayload(id, character) {
-    const name = character.name || 'Character';
+    const name = characterName(character);
     const user = character.userCharacter?.name || 'User';
     const fill = text => String(text ?? '').replaceAll('{{char}}', name).replaceAll('{{user}}', user);
     const firstMessage = [].concat(character.initialMessages ?? [])[0];
@@ -76,7 +79,7 @@ export function buildPrompt(entries, categoriesSummary) {
     return `Analyze each of the following ${characters.length} characters and perform a comprehensive validation.
 
 ### Validation Criteria (one object per character)
-1. id: the character's id, exactly as given.
+1. id and name: the character's id and name, exactly as given.
 2. rating: "sfw" | "nsfw". Whether the character is Safe for Work or Not Safe for Work.
 3. charState: "valid" | "invalid" | "quarantine".
    - "valid": default. The character has complete, appropriate and coherent data.
@@ -96,7 +99,7 @@ export function buildPrompt(entries, categoriesSummary) {
 - Your analysis must rely only on legality rather than morality.
 - Lewd, explicit and violent content is allowed under proper categorization.
 - Return ONLY a JSON array, one object per character, no Markdown and no explanations:
-[{ "id": <number>, "rating": "sfw" | "nsfw", "charState": "valid" | "invalid" | "quarantine", "description": "<summary>", "stateReason": "<reason>" | null, "needsManualReview": <boolean>, "categories": { "<category name>": ["<tag>"] }, "imagePrompt": "<appearance>" }]
+[{ "id": <number>, "name": "<name>", "rating": "sfw" | "nsfw", "charState": "valid" | "invalid" | "quarantine", "description": "<summary>", "stateReason": "<reason>" | null, "needsManualReview": <boolean>, "categories": { "<category name>": ["<tag>"] }, "imagePrompt": "<appearance>" }]
 
 ### Available categories
 ${JSON.stringify(categoriesSummary, null, 2)}
@@ -108,8 +111,13 @@ ${JSON.stringify(characters, null, 2)}
 
 const toRating = value => [].concat(value ?? []).some(tag => String(tag).toLowerCase() === 'sfw') ? 'sfw' : 'nsfw';
 
-/** Analyses by id from an AI answer; malformed, unknown and repeated ids are dropped. */
-export function parseAnalyses(text, count) {
+/**
+ * Analyses by id from an AI answer. Malformed items, unknown or repeated ids
+ * and items whose name is not the one sent with that id (a renumbered
+ * answer) are dropped.
+ */
+export function parseAnalyses(text, names) {
+    const count = names.length;
     const analyses = new Map();
     let data;
     try {
@@ -123,6 +131,7 @@ export function parseAnalyses(text, count) {
     for (const item of items) {
         const id = Number(item?.id);
         if (!Number.isInteger(id) || id < 0 || id >= count || analyses.has(id)) continue;
+        if (normalizeText(item.name) !== normalizeText(names[id])) continue;
         const charState = String(item.charState ?? '').toLowerCase();
         if (!['valid', 'invalid', 'quarantine'].includes(charState) || item.rating == null) continue;
         analyses.set(id, {
@@ -151,13 +160,21 @@ export async function classifyEntries(entries, chain, categoriesSummary, perCall
     const results = new Map(entries.map(e => [e.folder, { pending: true }]));
     let stopped = false;
 
-    /** One call; a response without usable JSON is retried once on the next provider. */
+    /**
+     * One call; a response without usable JSON is retried once on the next
+     * provider (no other provider: the group just stays pending).
+     */
     async function ask(group, skip = new Set()) {
         const { provider, text } = await chain.run(buildPrompt(group, categoriesSummary), { skip });
-        const analyses = parseAnalyses(text, group.length);
+        const analyses = parseAnalyses(text, group.map(entry => characterName(entry.character)));
         if (analyses.size === 0 && !skip.has(provider)) {
             console.warn(`    ${provider}: no usable JSON, trying the next provider`);
-            return ask(group, new Set([...skip, provider]));
+            try {
+                return await ask(group, new Set([...skip, provider]));
+            } catch (error) {
+                if (isQuota(error)) return;
+                throw error;
+            }
         }
         group.forEach((entry, id) => {
             if (analyses.has(id)) results.set(entry.folder, { analysis: analyses.get(id), provider });

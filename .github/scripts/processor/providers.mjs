@@ -33,7 +33,10 @@ async function post(fetchImpl, name, url, headers, body) {
         throw new ProviderError('error', `${name}: ${error.message}`);
     }
     if (response.status === 429) {
-        const retryAfter = Number(response.headers.get('retry-after')) || undefined;
+        // Gemini puts the delay in the body (RetryInfo.retryDelay: "37s") instead of a header
+        const body = await response.json().catch(() => null);
+        const retryDelay = [].concat(body?.error?.details ?? []).find(d => d?.retryDelay)?.retryDelay;
+        const retryAfter = Number(response.headers.get('retry-after')) || parseFloat(retryDelay) || undefined;
         throw new ProviderError('quota', `${name}: 429`, { retryAfter });
     }
     if (response.status === 401 || response.status === 403) throw new ProviderError('auth', `${name}: ${response.status}`);
