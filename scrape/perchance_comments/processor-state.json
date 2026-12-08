@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-08",
-      "calls": 58,
+      "calls": 65,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -22,12 +22,11 @@
     },
     "openrouter": {
       "day": "2026-12-08",
-      "calls": 6,
+      "calls": 7,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Oliver by s4pph1r3": 1,
-    "Maya_Xanthe by 469fedc964568b5eb4d0": 1
+    "Maya_Xanthe by 469fedc964568b5eb4d0": 2
   }
 }
