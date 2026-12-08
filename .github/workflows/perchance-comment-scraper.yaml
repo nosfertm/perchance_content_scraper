@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write  # Allows pushing commits
+  actions: write   # Starts the processor
   pull-requests: write  # Allows creating and modifying PRs
 
 jobs:
@@ -90,6 +91,7 @@ jobs:
       - run: npm install
 
       - name: Run Scraper
+        id: scrape
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_BRANCH: perchance_comments
@@ -97,3 +99,10 @@ jobs:
           DB_ROOT: db
           FULL_PROCESSING: ${{ github.event.inputs.processing_mode == 'full' }}
         run: node .github/scripts/perchance_comment_scraper.js
+
+      # The processor's own schedule fires rarely; run it after every collection that saved something
+      - name: Start the processor
+        if: steps.scrape.outputs.characters_found != '' && steps.scrape.outputs.characters_found != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run process-raw-characters.yaml -R "$GITHUB_REPOSITORY" -f dry_run=false

@@ -930,6 +930,11 @@ processMessages(fullProcessing)
 
         console.log('\nProcessing completed successfully');
 
+        // Lets the workflow start the processor only when something new was saved
+        if (process.env.GITHUB_OUTPUT) {
+            await fs.appendFile(process.env.GITHUB_OUTPUT, `characters_found=${summary.charactersThisRun}\n`);
+        }
+
         // Close browser instance
         if (browserInstance) {
             console.log('Closing browser instance...');
