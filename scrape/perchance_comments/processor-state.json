@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-08",
-      "calls": 65,
+      "calls": 69,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -17,8 +17,8 @@
     },
     "groq": {
       "day": "2026-12-08",
-      "calls": 13,
-      "exhaustedUntil": "2026-12-08T11:47:05.040Z"
+      "calls": 14,
+      "exhaustedUntil": "2026-12-08T18:27:56.218Z"
     },
     "openrouter": {
       "day": "2026-12-08",
@@ -26,7 +26,5 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "Maya_Xanthe by 469fedc964568b5eb4d0": 2
-  }
+  "attempts": {}
 }
