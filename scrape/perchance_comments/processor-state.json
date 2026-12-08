@@ -1,32 +1,32 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-07",
+      "day": "2026-12-08",
       "calls": 13,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-07",
-      "calls": 3,
+      "day": "2026-12-08",
+      "calls": 2,
       "exhaustedUntil": null
     },
     "mistral": {
-      "day": "2026-12-07",
+      "day": "2026-12-08",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-07",
-      "calls": 3,
-      "exhaustedUntil": "2026-12-07T17:01:32.249Z"
+      "day": "2026-12-08",
+      "calls": 4,
+      "exhaustedUntil": "2026-12-08T03:00:02.749Z"
     },
     "openrouter": {
-      "day": "2026-12-07",
-      "calls": 0,
+      "day": "2026-12-08",
+      "calls": 1,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Valchany by 459f386aa66895b89b8d": 1
+    "Ethan by c17b6e01f156ff2e5a8c": 1
   }
 }
