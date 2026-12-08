@@ -6,7 +6,7 @@
 /*                                   CONFIG                                   */
 /* -------------------------------------------------------------------------- */
 
-const scriptVersion = '4.6';
+const scriptVersion = '4.7';
 
 const CONFIG = {
     channels: ["chat", "chill", "rp", "spam", "vent", "share", "botshare", "makeabot", "nsfw", "channel-hub"],
@@ -14,6 +14,7 @@ const CONFIG = {
     baseApiUrl: "https://comments-plugin.perchance.org/api/getMessages",
     timestampFile: "last_processed.json",
     capturedCharactersFile: "capturedCharacters.json",
+    mentionsFile: "mentions.json",
     targetBranch: process.env.TARGET_BRANCH || "main",
     outputDir: path.join("scrape", "perchance_comments", "Raw"),
     owner: process.env.GITHUB_REPOSITORY?.split('/')[0],
@@ -40,6 +41,7 @@ import crypto from 'crypto';
 import { promises as fs } from 'fs';
 import zlib from 'zlib';
 import { buildKnownIndex, dedupKeys, isKnownShare } from './processor/dedup.mjs';
+import { mergeMentions, mentionsSummary } from './mentions.mjs';
 
 // Use stealth plugin to avoid detection
 puppeteer.use(StealthPlugin());
@@ -625,6 +627,8 @@ async function processMessages(fullProcessing = false) {
     const lastProcessed = await getLastProcessedState();
     const knownIndex = await loadKnownIndex();
     const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const scannedMessages = [];   // Every new message, for mentions.json
+    const savedCharacters = [];   // For the job summary
 
     for (const channel of CONFIG.channels) {
         console.log("\n");
@@ -675,6 +679,7 @@ async function processMessages(fullProcessing = false) {
                     // Update counters for this message
                     lastProcessed[channel].messagesAnalyzed_Total += 1;
                     lastProcessed[channel].messagesAnalyzed_lastRun += 1;
+                    scannedMessages.push({ ...message, channel });
 
                     // Process character links
                     const { links: characterLinks, ignored } = extractCharacterLinks(message.message);
@@ -717,6 +722,7 @@ async function processMessages(fullProcessing = false) {
                         for (const charInfo of uniqueLinks) {
                             newLink = await saveCharacterData(charInfo, message, knownIndex);
                             if (newLink) {
+                                savedCharacters.push(newLink);
 
                                 // Save the new link to a json file
                                 await createOrUpdateFile(
@@ -782,7 +788,33 @@ async function processMessages(fullProcessing = false) {
         await saveProcessingState(lastProcessed);
     }
 
-    return lastProcessed;
+    const mentions = await saveMentions(scannedMessages);
+    return { lastProcessed, savedCharacters, mentions };
+}
+
+/**
+ * Adds this run's mentions of the database, and replies to them, to mentions.json.
+ * A failure here is logged and does not fail the run (characters are already saved).
+ * @param {Array} messages - Messages scanned this run, each with its channel
+ * @returns {Promise<Object|null>} Result of mergeMentions, or null on failure
+ */
+async function saveMentions(messages) {
+    try {
+        const result = mergeMentions(await getGithubFile(CONFIG.mentionsFile), messages);
+        console.log(`\nMentions: ${result.newMentions.length} new, ${result.newReplies.length} new replies`);
+        if (result.newMentions.length || result.newReplies.length) {
+            await createOrUpdateFile(
+                CONFIG.mentionsFile,
+                JSON.stringify(result.threads, null, 2),
+                'Update mentions',
+                false
+            );
+        }
+        return result;
+    } catch (error) {
+        console.error('Failed to update mentions:', error);
+        return null;
+    }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -897,6 +929,27 @@ function generateProcessingSummary(state) {
     return summary;
 }
 
+/**
+ * Markdown for the GitHub job summary: this run's counts, saved characters and mentions
+ * @returns {string} Markdown
+ */
+function jobSummary(summary, state, savedCharacters, mentions) {
+    const lines = [
+        `## Comment scraping${fullProcessing ? ' (full)' : ''}`,
+        `Messages analyzed ${summary.messagesThisRun}, characters saved ${savedCharacters.length}, ignored (NOSCRAPE) ${summary.charactersIgnoredThisRun}, duplicate links ${summary.duplicatedCharacterLinkThisRun}`,
+        '| Channel | Messages | Saved | Ignored | Duplicates |\n| --- | --- | --- | --- | --- |\n' +
+            CONFIG.channels.map(channel => {
+                const s = state[channel] || {};
+                const saved = savedCharacters.filter(c => c.channel === `ai-character-chat+${channel}`).length;
+                return `| ${channel} | ${s.messagesAnalyzed_lastRun || 0} | ${saved} | ${s.charactersIgnored_lastRun || 0} | ${s.duplicatedCharacterLink_lastRun || 0} |`;
+            }).join('\n'),
+        '### Saved characters',
+        savedCharacters.map(c => `- ${c.name} by ${c.authorName} (${c.channel.replace('ai-character-chat+', '')})`).join('\n') || '- none',
+        mentions ? mentionsSummary(mentions) : '### Mentions of the database\n\n- failed to update mentions.json, see the log'
+    ];
+    return lines.join('\n\n') + '\n';
+}
+
 /* -------------------------------------------------------------------------- */
 /*                               INITIALIZATION                               */
 /* -------------------------------------------------------------------------- */
@@ -904,7 +957,7 @@ function generateProcessingSummary(state) {
 // Main execution
 console.log(`Starting Perchance Comment Scraper ${scriptVersion}...`);
 processMessages(fullProcessing)
-    .then(async (lastProcessed) => {
+    .then(async ({ lastProcessed, savedCharacters, mentions }) => {
         const summary = generateProcessingSummary(lastProcessed);
 
         console.log('\n=== Processing Summary ===');
@@ -933,6 +986,9 @@ processMessages(fullProcessing)
         // Lets the workflow start the processor only when something new was saved
         if (process.env.GITHUB_OUTPUT) {
             await fs.appendFile(process.env.GITHUB_OUTPUT, `characters_found=${summary.charactersThisRun}\n`);
+        }
+        if (process.env.GITHUB_STEP_SUMMARY) {
+            await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, jobSummary(summary, lastProcessed, savedCharacters, mentions));
         }
 
         // Close browser instance
