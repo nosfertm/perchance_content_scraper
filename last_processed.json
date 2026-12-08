@@ -92,17 +92,17 @@
   "botshare": {
     "messageId": "6b170e2082e2f1139767de91",
     "time": 1796673056066,
-    "messagesAnalyzed_Total": 2826,
-    "messagesAnalyzed_lastRun": 0,
-    "charactersFound_Total": 925,
-    "charactersFound_lastRun": 0,
+    "messagesAnalyzed_Total": 3858,
+    "messagesAnalyzed_lastRun": 1032,
+    "charactersFound_Total": 966,
+    "charactersFound_lastRun": 41,
     "charactersIgnored_Total": 0,
     "charactersIgnored_lastRun": 0,
-    "duplicatedCharacterLink_Total": 1,
-    "duplicatedCharacterLink_lastRun": 0,
+    "duplicatedCharacterLink_Total": 429,
+    "duplicatedCharacterLink_lastRun": 428,
     "duplicatedCharacterHash_Total": 0,
     "duplicatedCharacterHash_lastRun": 0,
-    "deltaMinutes": 307
+    "deltaMinutes": 0
   },
   "makeabot": {
     "messageId": "69d00feaadcae3c3b681d957",
