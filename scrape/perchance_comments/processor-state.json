@@ -2,13 +2,13 @@
   "providers": {
     "gemini": {
       "day": "2026-12-08",
-      "calls": 57,
+      "calls": 58,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-08",
       "calls": 5,
-      "exhaustedUntil": null
+      "exhaustedUntil": "2026-12-09T00:00:00.000Z"
     },
     "mistral": {
       "day": "2026-12-08",
@@ -22,7 +22,7 @@
     },
     "openrouter": {
       "day": "2026-12-08",
-      "calls": 5,
+      "calls": 6,
       "exhaustedUntil": null
     }
   },
