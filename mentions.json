@@ -23,7 +23,20 @@
     "userAvatarUrl": null,
     "channel": "share",
     "inReplyTo": null,
-    "replies": []
+    "replies": [
+      {
+        "folderName": "ai-character-chat+share",
+        "message": "How do you add characters to it?",
+        "messageId": "6b187f8fca81a58060bd8773",
+        "publicId": "b623a1fda3c44abcaffd",
+        "selfDeclaredHistorialPublicIds": [],
+        "time": 1796767631243,
+        "userNickname": null,
+        "userAvatarUrl": null,
+        "replyingTo": "6b17fc0df4582914cc5ceeba",
+        "channel": "share"
+      }
+    ]
   },
   {
     "folderName": "ai-character-chat+vent",
