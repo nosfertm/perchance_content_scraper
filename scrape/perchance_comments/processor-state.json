@@ -2,13 +2,13 @@
   "providers": {
     "gemini": {
       "day": "2026-12-10",
-      "calls": 39,
+      "calls": 44,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-10",
       "calls": 0,
-      "exhaustedUntil": "2026-12-09T00:00:00.000Z"
+      "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
       "day": "2026-12-10",
@@ -17,8 +17,8 @@
     },
     "groq": {
       "day": "2026-12-10",
-      "calls": 2,
-      "exhaustedUntil": "2026-12-09T23:01:58.723Z"
+      "calls": 3,
+      "exhaustedUntil": "2026-12-10T07:39:38.407Z"
     },
     "openrouter": {
       "day": "2026-12-10",
@@ -26,9 +26,5 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "Nika_Sharkeh by adb608dded6abe7fd219": 2,
-    "Adley_May_McBride by Tvor_Leader_of_DELTA": 2,
-    "SPAMTON_G_SPAMTON by nonee": 2
-  }
+  "attempts": {}
 }
