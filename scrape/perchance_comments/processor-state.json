@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-11",
-      "calls": 5,
+      "calls": 39,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -17,7 +17,7 @@
     },
     "groq": {
       "day": "2026-12-11",
-      "calls": 0,
+      "calls": 1,
       "exhaustedUntil": "2026-12-10T15:37:46.366Z"
     },
     "openrouter": {
@@ -26,5 +26,13 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {}
+  "attempts": {
+    "Copper by 6a192f07b120161bd679": 1,
+    "Chance by 57ca6cd02af764774563": 1,
+    "Mostaza by 6a192f07b120161bd679": 1,
+    "Levithan by 6f3563d46393d7baf1c5": 1,
+    "Kinkie_pie by 38ca9e242505d7a5e531": 1,
+    "Rosie_Hopper by pelicanman44": 1,
+    "Guy_Hamdon_as_SheZow by sheher": 1
+  }
 }
