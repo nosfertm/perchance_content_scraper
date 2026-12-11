@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-11",
-      "calls": 43,
+      "calls": 48,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -26,8 +26,5 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "Mostaza by 6a192f07b120161bd679": 2,
-    "Kinkie_pie by 38ca9e242505d7a5e531": 2
-  }
+  "attempts": {}
 }
