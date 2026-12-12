@@ -1,30 +1,43 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-11",
-      "calls": 48,
+      "day": "2026-12-12",
+      "calls": 34,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-11",
+      "day": "2026-12-12",
       "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-11",
+      "day": "2026-12-12",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-11",
-      "calls": 2,
+      "day": "2026-12-12",
+      "calls": 0,
       "exhaustedUntil": "2026-12-10T15:37:46.366Z"
     },
     "openrouter": {
-      "day": "2026-12-11",
-      "calls": 0,
+      "day": "2026-12-12",
+      "calls": 4,
       "exhaustedUntil": null
     }
   },
-  "attempts": {}
+  "attempts": {
+    "The_witch by 6a192f07b120161bd679": 1,
+    "Kevin by 6a192f07b120161bd679": 1,
+    "Kemura_Paige by ed46afd6b6c726782e01": 1,
+    "Laura by vtgmc26": 1,
+    "SykŒ by mangoscorp17": 1,
+    "Tung_Tung_Tung_Sahur by 4e34513e61befc4b4d7c": 1,
+    "Gina by 469fedc964568b5eb4d0": 1,
+    "Mira by 469fedc964568b5eb4d0": 1,
+    "Sofie by 469fedc964568b5eb4d0": 1,
+    "Raiden_Ei by pelicanman44": 1,
+    "Gubby by 133ee4f11faaccb8bd8b": 1,
+    "Does_Bad_Things_Guy by 133ee4f11faaccb8bd8b": 1
+  }
 }
