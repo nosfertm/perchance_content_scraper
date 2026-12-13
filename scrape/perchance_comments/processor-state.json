@@ -1,53 +1,30 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-12",
-      "calls": 77,
+      "day": "2026-12-13",
+      "calls": 10,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-12",
-      "calls": 1,
+      "day": "2026-12-13",
+      "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-12",
+      "day": "2026-12-13",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-12",
-      "calls": 3,
+      "day": "2026-12-13",
+      "calls": 0,
       "exhaustedUntil": "2026-12-12T17:20:34.131Z"
     },
     "openrouter": {
-      "day": "2026-12-12",
-      "calls": 4,
+      "day": "2026-12-13",
+      "calls": 0,
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "Dust_MurderSans by dusty01": 1,
-    "SansCherryRed by dusty01": 1,
-    "thira_her_clan by 5f738c72d729f43d994a": 1,
-    "Ohimesama_Shika by a1d6fc55c35185cadd17": 1,
-    "Job_Application by 4e34513e61befc4b4d7c": 1,
-    "Dylan by monochrome_bl_guy": 1,
-    "Eggy by monochrome_bl_guy": 1,
-    "Rine by monochrome_bl_guy": 1,
-    "Towelead by monochrome_bl_guy": 1,
-    "Kieran by c4fe5d9c9e430ad2b060": 1,
-    "Gasharpoon by f0rs4k3nc0r3": 1,
-    "Levi_Ackerman by child0apollo": 1,
-    "An by Emberlin_goth_female": 1,
-    "Reinfeild by Emberlin_goth_female": 1,
-    "Carrot_Gardenland_Rabbitfoot by dragonflare7": 1,
-    "Crimson by Emberlin_goth_female": 1,
-    "Amselt by Emberlin_goth_female": 1,
-    "Alastor_in_rut by 1gnacious": 1,
-    "Frog by monochrome_bl_guy": 1,
-    "BayleeVlad by Vladimir_Ampire_simp": 1,
-    "Aloe by monochrome_bl_guy": 1,
-    "Shota_Aizawa_Cat by dragonflare7": 1
-  }
+  "attempts": {}
 }
