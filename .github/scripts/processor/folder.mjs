@@ -5,6 +5,7 @@
  * files the old processor wrote. The folder must pass the database repo's
  * sync validation (.github/scripts/sync-characters.mjs, readFolders).
  */
+import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { hasDataImage } from './images.mjs';
 
@@ -75,6 +76,16 @@ export function mergeTags(categoriesJson, newTags) {
 export function uniqueFolderName(base, exists) {
     if (!exists(base)) return base;
     for (let n = 2; ; n++) if (!exists(`${base}_${n}`)) return `${base}_${n}`;
+}
+
+/**
+ * Whether dir already holds an entry named name, ignoring case: the Action runs
+ * on Linux, but two names that differ only in case collide in a Windows or
+ * macOS checkout of the database repo.
+ */
+export function existsAnyCase(dir, name) {
+    const lower = name.toLowerCase();
+    return fs.existsSync(dir) && fs.readdirSync(dir).some(entry => entry.toLowerCase() === lower);
 }
 
 // Character fields saved as separate files under src/ (as the old processor did)

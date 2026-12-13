@@ -38,7 +38,7 @@ import { summarizeCategories, classifyEntries } from './classify.mjs';
 import { fetchImage, uploadFreeimage, generateAvatar, resolveAvatar, replaceDataImages, stripDataImages } from './images.mjs';
 import { classifyImage } from './nsfw.mjs';
 import {
-    CHARACTERS_DIR, decideDestination, filterCategories, buildCharacterFiles, uniqueFolderName, newTagsFor, mergeTags
+    CHARACTERS_DIR, decideDestination, filterCategories, buildCharacterFiles, uniqueFolderName, existsAnyCase, newTagsFor, mergeTags
 } from './folder.mjs';
 
 const STATE_FILE = `${QUEUE_DIR}/processor-state.json`;
@@ -216,7 +216,7 @@ export async function run(options, deps = {}) {
             const { rating } = decideDestination(analysis, nsfw?.containsNSFW ?? null);
             const categories = filterCategories(analysis.categories, knownCategories);
             const folderName = uniqueFolderName(entry.folder, name =>
-                ['sfw', 'nsfw'].some(r => fs.existsSync(path.join(dbRoot, CHARACTERS_DIR, r, name))));
+                ['sfw', 'nsfw'].some(r => existsAnyCase(path.join(dbRoot, CHARACTERS_DIR, r), name)));
 
             const files = buildCharacterFiles({
                 entry, analysis: { ...analysis, categories }, rating, folderName,
@@ -263,7 +263,7 @@ export async function run(options, deps = {}) {
 
     for (const move of moves) {
         const targetDir = path.join(queueRoot, QUEUE_DIR, TARGETS[move.kind]);
-        const name = uniqueFolderName(move.folder, n => fs.existsSync(path.join(targetDir, n)));
+        const name = uniqueFolderName(move.folder, n => existsAnyCase(targetDir, n));
         fs.mkdirSync(targetDir, { recursive: true });
         fs.renameSync(path.join(rawRoot, move.folder), path.join(targetDir, name));
         fs.writeFileSync(path.join(targetDir, name, '_reason.json'), JSON.stringify({

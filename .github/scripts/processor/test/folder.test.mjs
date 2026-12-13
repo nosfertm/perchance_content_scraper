@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { pathToFileURL } from 'node:url';
-import { decideDestination, filterCategories, buildCharacterFiles, uniqueFolderName, newTagsFor, mergeTags } from '../folder.mjs';
+import { decideDestination, filterCategories, buildCharacterFiles, uniqueFolderName, existsAnyCase, newTagsFor, mergeTags } from '../folder.mjs';
 import { tmpDir, writeFile } from './helpers.mjs';
 
 const DB_REPO = process.env.DB_REPO || path.resolve(import.meta.dirname, '../../../../../perchance-character-database');
@@ -62,6 +62,14 @@ test('uniqueFolderName adds a suffix when taken', () => {
     const taken = new Set(['A by x', 'A by x_2']);
     assert.equal(uniqueFolderName('B by x', n => taken.has(n)), 'B by x');
     assert.equal(uniqueFolderName('A by x', n => taken.has(n)), 'A by x_3');
+});
+
+test('existsAnyCase ignores case', () => {
+    const dir = tmpDir();
+    fs.mkdirSync(path.join(dir, 'SPAMTON by nonee'));
+    assert.equal(existsAnyCase(dir, 'Spamton by nonee'), true);
+    assert.equal(existsAnyCase(dir, 'Spamton by other'), false);
+    assert.equal(existsAnyCase(path.join(dir, 'missing'), 'x'), false);
 });
 
 test('buildCharacterFiles refuses to write embedded images', () => {
