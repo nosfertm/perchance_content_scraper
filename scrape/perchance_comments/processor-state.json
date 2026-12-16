@@ -7,7 +7,7 @@
     },
     "workers-ai": {
       "day": "2026-12-16",
-      "calls": 1,
+      "calls": 4,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,7 +17,7 @@
     },
     "groq": {
       "day": "2026-12-16",
-      "calls": 2,
+      "calls": 4,
       "exhaustedUntil": "2026-12-16T00:24:25.707Z"
     },
     "openrouter": {
@@ -26,7 +26,5 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "brud by 0fff394361d2f5517cdb": 1
-  }
+  "attempts": {}
 }
