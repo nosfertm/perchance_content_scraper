@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-17",
-      "calls": 5,
+      "calls": 9,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -17,7 +17,7 @@
     },
     "groq": {
       "day": "2026-12-17",
-      "calls": 0,
+      "calls": 1,
       "exhaustedUntil": "2026-12-16T00:24:25.707Z"
     },
     "openrouter": {
