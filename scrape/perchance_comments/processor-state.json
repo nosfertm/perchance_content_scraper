@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-17",
-      "calls": 11,
+      "calls": 13,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-17",
-      "calls": 4,
+      "calls": 5,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,14 +17,16 @@
     },
     "groq": {
       "day": "2026-12-17",
-      "calls": 1,
+      "calls": 2,
       "exhaustedUntil": "2026-12-16T00:24:25.707Z"
     },
     "openrouter": {
       "day": "2026-12-17",
-      "calls": 0,
+      "calls": 1,
       "exhaustedUntil": null
     }
   },
-  "attempts": {}
+  "attempts": {
+    "Eva by cf246816ebd151029d29": 1
+  }
 }
