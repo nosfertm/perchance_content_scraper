@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-17",
-      "calls": 9,
+      "calls": 11,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-17",
-      "calls": 1,
+      "calls": 4,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
