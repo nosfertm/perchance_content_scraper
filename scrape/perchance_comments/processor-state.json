@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-17",
-      "calls": 17,
+      "calls": 22,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -26,8 +26,5 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "Emanuel by Punklorde": 1,
-    "Sam by Punklorde": 1
-  }
+  "attempts": {}
 }
