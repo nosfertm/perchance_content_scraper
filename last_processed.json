@@ -135,10 +135,10 @@
     "deltaMinutes": 442
   },
   "channel-hub": {
-    "messageId": "6b1cc12b18febd52be892cb8",
-    "time": 1797046571310,
-    "messagesAnalyzed_Total": 3877,
-    "messagesAnalyzed_lastRun": 0,
+    "messageId": "6b24b53a9488ec617bf65751",
+    "time": 1797567802062,
+    "messagesAnalyzed_Total": 3878,
+    "messagesAnalyzed_lastRun": 1,
     "charactersFound_Total": 19,
     "charactersFound_lastRun": 0,
     "charactersIgnored_Total": 0,
@@ -147,6 +147,6 @@
     "duplicatedCharacterLink_lastRun": 0,
     "duplicatedCharacterHash_Total": 0,
     "duplicatedCharacterHash_lastRun": 0,
-    "deltaMinutes": 0
+    "deltaMinutes": 8687
   }
 }
