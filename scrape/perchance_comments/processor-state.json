@@ -1,28 +1,28 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-17",
-      "calls": 22,
+      "day": "2026-12-18",
+      "calls": 10,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-17",
-      "calls": 5,
+      "day": "2026-12-18",
+      "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-17",
+      "day": "2026-12-18",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-17",
-      "calls": 3,
+      "day": "2026-12-18",
+      "calls": 1,
       "exhaustedUntil": "2026-12-16T00:24:25.707Z"
     },
     "openrouter": {
-      "day": "2026-12-17",
-      "calls": 1,
+      "day": "2026-12-18",
+      "calls": 0,
       "exhaustedUntil": null
     }
   },
