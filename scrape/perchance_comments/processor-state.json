@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-19",
-      "calls": 25,
+      "calls": 30,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -26,21 +26,5 @@
       "exhaustedUntil": null
     }
   },
-  "attempts": {
-    "scarlet_rot_virus by relicpt2": 1,
-    "Puff by 7b75f4fda3a4e5e0153a": 1,
-    "Kira by 81b81917ad5be5d547cd": 1,
-    "Ookami-Chan by 81b81917ad5be5d547cd": 1,
-    "Sakura by 81b81917ad5be5d547cd": 1,
-    "Tora-Chan by 81b81917ad5be5d547cd": 1,
-    "Execution_1527 by fda5500d4f66c67dd019": 1,
-    "Bowsette by ad2f503c174063ba144b": 1,
-    "BFB_love_infection by randmhooman7": 1,
-    "USA_RusAme by anyarussia1": 1,
-    "Sakura by Anon": 1,
-    "Kira by Anon": 1,
-    "Tora-Chan by Anon": 1,
-    "Dr_Entomara_Duet by Anon": 1,
-    "Roxiala by localdutchie": 1
-  }
+  "attempts": {}
 }
