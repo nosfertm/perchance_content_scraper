@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-20",
-      "calls": 10,
+      "calls": 20,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-20",
-      "calls": 1,
+      "calls": 2,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,8 +17,8 @@
     },
     "groq": {
       "day": "2026-12-20",
-      "calls": 0,
-      "exhaustedUntil": "2026-12-18T13:56:38.660Z"
+      "calls": 1,
+      "exhaustedUntil": "2026-12-20T13:20:47.126Z"
     },
     "openrouter": {
       "day": "2026-12-20",
@@ -27,8 +27,21 @@
     }
   },
   "attempts": {
-    "Dr_Whiskers by Anon": 2,
-    "Dr_Alice_Rave by Anon": 2,
-    "Bobby_Bearhug by 69fd6b2e674f6e84df90": 1
+    "Bobby_Bearhug by 69fd6b2e674f6e84df90": 2,
+    "Bubba_Bubbaphant by 69fd6b2e674f6e84df90": 1,
+    "CraftyCorn by 69fd6b2e674f6e84df90": 1,
+    "Hoppy_Hopscotch by 69fd6b2e674f6e84df90": 1,
+    "KickinChicken by 69fd6b2e674f6e84df90": 1,
+    "PickyPiggy by 69fd6b2e674f6e84df90": 1,
+    "Jinxy by 32ec59b16b3a35c84a6d": 1,
+    "Kanako_Miyoshi by e53cf2a64f566f13167c": 1,
+    "Reggie_the_Rat by Anon": 1,
+    "Zhao by b0e17ccd27d3e0e05f9d": 1,
+    "Giulio by 50b517e3cfbdc30da567": 1,
+    "Alastor-rut_season by sansclayton": 1,
+    "Emily by 276073eadae6402dbdfd": 1,
+    "SCP-2300_Collective by 9dfb66a2cb0fe9c9d0e3": 1,
+    "Rengoku by 50b517e3cfbdc30da567": 1,
+    "Victor_Hale by kuro_the_pansexual_3": 1
   }
 }
