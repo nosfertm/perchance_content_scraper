@@ -1,53 +1,55 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-19",
-      "calls": 35,
+      "day": "2026-12-20",
+      "calls": 5,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "calls": 0,
       "exhaustedUntil": "2026-12-18T13:56:38.660Z"
     },
     "openrouter": {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Miriam by 04d0d6b4caf6709ad101": 1,
-    "Hayase_Nagatoro by 6058c458f86eac3f8ed2": 1,
-    "Sully by 0c270009c6c85c32d364": 1,
-    "Pixelina by Anon": 1,
-    "Rina_Hasegawa by 04d0d6b4caf6709ad101": 1,
-    "Cary_Huang by a6e21087a0352b6fdea5": 1,
-    "Michael_Huang by a6e21087a0352b6fdea5": 1,
-    "Kirishima by 50b517e3cfbdc30da567": 1,
-    "Shoji by 50b517e3cfbdc30da567": 1,
-    "The_trio_of_troublemakers by 546adb80ad2768a4157f": 1,
-    "Astro by Anon": 1,
-    "Xinny by Anon": 1,
-    "Loji by Loji": 1,
-    "Qymaen_Jai_Sheelal_The_Pale_Lord by eldritch_lostweak_and_nonspecific_entity": 1,
-    "Sylvie by 04d0d6b4caf6709ad101": 1,
-    "Christopher by cordeil1": 1,
-    "Josef by cordeil1": 1,
-    "Elysara_the_Cosmic_Tease by somebody": 1,
-    "Ambrose by cordeil1": 1,
-    "Uzai by 49207750f6c2daf1ce8e": 1,
-    "Boris_Volkov by cl0ckitft1": 1,
-    "Claude_Fournier by cl0ckitft1": 1
+    "Miriam by 04d0d6b4caf6709ad101": 2,
+    "Hayase_Nagatoro by 6058c458f86eac3f8ed2": 2,
+    "Sully by 0c270009c6c85c32d364": 2,
+    "Pixelina by Anon": 2,
+    "Rina_Hasegawa by 04d0d6b4caf6709ad101": 2,
+    "Cary_Huang by a6e21087a0352b6fdea5": 2,
+    "Michael_Huang by a6e21087a0352b6fdea5": 2,
+    "Kirishima by 50b517e3cfbdc30da567": 2,
+    "Shoji by 50b517e3cfbdc30da567": 2,
+    "The_trio_of_troublemakers by 546adb80ad2768a4157f": 2,
+    "Astro by Anon": 2,
+    "Xinny by Anon": 2,
+    "Loji by Loji": 2,
+    "Qymaen_Jai_Sheelal_The_Pale_Lord by eldritch_lostweak_and_nonspecific_entity": 2,
+    "Sylvie by 04d0d6b4caf6709ad101": 2,
+    "Christopher by cordeil1": 2,
+    "Josef by cordeil1": 2,
+    "Elysara_the_Cosmic_Tease by somebody": 2,
+    "Ambrose by cordeil1": 2,
+    "Uzai by 49207750f6c2daf1ce8e": 2,
+    "Boris_Volkov by cl0ckitft1": 2,
+    "Claude_Fournier by cl0ckitft1": 2,
+    "Dr_Whiskers by Anon": 1,
+    "Dr_Alice_Rave by Anon": 1
   }
 }
