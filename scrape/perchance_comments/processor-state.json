@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-20",
-      "calls": 25,
+      "calls": 30,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-20",
-      "calls": 3,
+      "calls": 4,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -27,29 +27,15 @@
     }
   },
   "attempts": {
-    "Bubba_Bubbaphant by 69fd6b2e674f6e84df90": 2,
-    "CraftyCorn by 69fd6b2e674f6e84df90": 2,
-    "Hoppy_Hopscotch by 69fd6b2e674f6e84df90": 2,
-    "KickinChicken by 69fd6b2e674f6e84df90": 2,
-    "PickyPiggy by 69fd6b2e674f6e84df90": 2,
-    "Jinxy by 32ec59b16b3a35c84a6d": 2,
-    "Kanako_Miyoshi by e53cf2a64f566f13167c": 2,
-    "Reggie_the_Rat by Anon": 2,
-    "Zhao by b0e17ccd27d3e0e05f9d": 2,
-    "Giulio by 50b517e3cfbdc30da567": 2,
-    "Alastor-rut_season by sansclayton": 2,
-    "Emily by 276073eadae6402dbdfd": 2,
-    "SCP-2300_Collective by 9dfb66a2cb0fe9c9d0e3": 2,
-    "Rengoku by 50b517e3cfbdc30da567": 2,
-    "Victor_Hale by kuro_the_pansexual_3": 2,
-    "Vega_Cadett by Anon": 1,
-    "Super_Sonico by b0e17ccd27d3e0e05f9d": 1,
-    "Gooner_Therapy by e87825ccb83f5c58d217": 1,
-    "Puff by Anon": 1,
-    "Clara_also_known_as_The_Creature by d33f46c2101c1b5329ca": 1,
-    "Superfly by b0e17ccd27d3e0e05f9d": 1,
-    "Voltara by the_hot_dog_man": 1,
-    "Black_Sapphire_Cookie by arcticblaze": 1,
-    "Silverbell_Cookie by arcticblaze": 1
+    "Vega_Cadett by Anon": 2,
+    "Super_Sonico by b0e17ccd27d3e0e05f9d": 2,
+    "Gooner_Therapy by e87825ccb83f5c58d217": 2,
+    "Puff by Anon": 2,
+    "Clara_also_known_as_The_Creature by d33f46c2101c1b5329ca": 2,
+    "Superfly by b0e17ccd27d3e0e05f9d": 2,
+    "Voltara by the_hot_dog_man": 2,
+    "Black_Sapphire_Cookie by arcticblaze": 2,
+    "Silverbell_Cookie by arcticblaze": 2,
+    "Werewolf_Cookie by arcticblaze": 1
   }
 }
