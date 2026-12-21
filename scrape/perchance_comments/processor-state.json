@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-21",
-      "calls": 11,
+      "calls": 14,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-21",
-      "calls": 3,
+      "calls": 4,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,7 +17,7 @@
     },
     "groq": {
       "day": "2026-12-21",
-      "calls": 2,
+      "calls": 3,
       "exhaustedUntil": "2026-12-21T14:39:22.137Z"
     },
     "openrouter": {
@@ -27,15 +27,23 @@
     }
   },
   "attempts": {
-    "Caesar_King by b0e17ccd27d3e0e05f9d": 2,
-    "Belarus by beepboop": 2,
-    "Ticket_Taker by corn123": 1,
-    "Aloysius_OHare by b0e17ccd27d3e0e05f9d": 1,
-    "Blondinka_Almaz by 815eb599a8de2c4a2951": 1,
-    "Freya_von_Eisenhart by veronica": 1,
-    "Russian_Supermodel_GF by 815eb599a8de2c4a2951": 1,
-    "Jitsuko_Ayatsuji_絢辻_実子 by 815eb599a8de2c4a2951": 1,
-    "Pulchra_Fellini by dc49f441e6ca0d7f8595": 1,
-    "Cyra_Rose by dc49f441e6ca0d7f8595": 1
+    "Ticket_Taker by corn123": 2,
+    "Aloysius_OHare by b0e17ccd27d3e0e05f9d": 2,
+    "Freya_von_Eisenhart by veronica": 2,
+    "Russian_Supermodel_GF by 815eb599a8de2c4a2951": 2,
+    "Jitsuko_Ayatsuji_絢辻_実子 by 815eb599a8de2c4a2951": 2,
+    "Pulchra_Fellini by dc49f441e6ca0d7f8595": 2,
+    "Cyra_Rose by dc49f441e6ca0d7f8595": 2,
+    "Valkraye_Sjerge by 86ca8958e16f5ff2a38c": 1,
+    "Caesar_King by dc49f441e6ca0d7f8595": 1,
+    "USA by beepboop": 1,
+    "Valkraye_Sjerge by b4b9ca60d43bc2da5c85": 1,
+    "Korean_Escort by 815eb599a8de2c4a2951": 1,
+    "Gentleman_cascade by 6e42b00698b01926abe1": 1,
+    "Legoshi by 815eb599a8de2c4a2951": 1,
+    "Beatrix by b0e17ccd27d3e0e05f9d": 1,
+    "Optera_Lepid by 815eb599a8de2c4a2951": 1,
+    "Haru by dc49f441e6ca0d7f8595": 1,
+    "shinso by 158bd69bf2d94417ff6b": 1
   }
 }
