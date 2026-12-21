@@ -1,45 +1,55 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-20",
-      "calls": 35,
+      "day": "2026-12-21",
+      "calls": 5,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-20",
-      "calls": 4,
+      "day": "2026-12-21",
+      "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-20",
+      "day": "2026-12-21",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-20",
-      "calls": 1,
+      "day": "2026-12-21",
+      "calls": 0,
       "exhaustedUntil": "2026-12-20T13:20:47.126Z"
     },
     "openrouter": {
-      "day": "2026-12-20",
+      "day": "2026-12-21",
       "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Werewolf_Cookie by arcticblaze": 2,
-    "Whisperwind by Anon": 1,
-    "Hody by 50b517e3cfbdc30da567": 1,
-    "Dominique by Thorne": 1,
-    "veronica by veronica": 1,
-    "2011X by nonsensicalrulez27": 1,
-    "Alex by 98455a0fb5c937efd183": 1,
-    "Finn by SCP-3008IKEA-WORKER_P": 1,
-    "Liquidator by drbushroot": 1,
-    "Negaduck by drbushroot": 1,
-    "Ji-ho_Kim_김_지호 by 815eb599a8de2c4a2951": 1,
-    "Miso by 607e4f5f7c4a18969c63": 1,
-    "Uzi_Doorman by SPRINGTRAP": 1,
-    "WARNING_SIGN by 056650ddffc59920706c": 1
+    "Whisperwind by Anon": 2,
+    "Hody by 50b517e3cfbdc30da567": 2,
+    "Dominique by Thorne": 2,
+    "veronica by veronica": 2,
+    "2011X by nonsensicalrulez27": 2,
+    "Alex by 98455a0fb5c937efd183": 2,
+    "Finn by SCP-3008IKEA-WORKER_P": 2,
+    "Liquidator by drbushroot": 2,
+    "Negaduck by drbushroot": 2,
+    "Ji-ho_Kim_김_지호 by 815eb599a8de2c4a2951": 2,
+    "Miso by 607e4f5f7c4a18969c63": 2,
+    "Uzi_Doorman by SPRINGTRAP": 2,
+    "WARNING_SIGN by 056650ddffc59920706c": 2,
+    "Miso_NSFW by 607e4f5f7c4a18969c63": 1,
+    "Zuma by c4fe5d9c9e430ad2b060": 1,
+    "Asriel by b59600dfefe2ba2c5473": 1,
+    "The_snatcher by b59600dfefe2ba2c5473": 1,
+    "Herobrine by b59600dfefe2ba2c5473": 1,
+    "Queen_Vanessa by b59600dfefe2ba2c5473": 1,
+    "Stefania_Gorshkova by 815eb599a8de2c4a2951": 1,
+    "Futaba_Makai_魔界_二葉 by 815eb599a8de2c4a2951": 1,
+    "Mors by b0e17ccd27d3e0e05f9d": 1,
+    "Caesar_King by b0e17ccd27d3e0e05f9d": 1,
+    "Chocolate by dictator1945": 1
   }
 }
