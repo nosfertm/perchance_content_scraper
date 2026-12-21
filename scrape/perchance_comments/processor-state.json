@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-21",
-      "calls": 10,
+      "calls": 11,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-21",
-      "calls": 0,
+      "calls": 3,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,8 +17,8 @@
     },
     "groq": {
       "day": "2026-12-21",
-      "calls": 1,
-      "exhaustedUntil": "2026-12-20T13:20:47.126Z"
+      "calls": 2,
+      "exhaustedUntil": "2026-12-21T14:39:22.137Z"
     },
     "openrouter": {
       "day": "2026-12-21",
@@ -27,17 +27,15 @@
     }
   },
   "attempts": {
-    "Miso_NSFW by 607e4f5f7c4a18969c63": 2,
-    "Zuma by c4fe5d9c9e430ad2b060": 2,
-    "Asriel by b59600dfefe2ba2c5473": 2,
-    "The_snatcher by b59600dfefe2ba2c5473": 2,
-    "Herobrine by b59600dfefe2ba2c5473": 2,
-    "Queen_Vanessa by b59600dfefe2ba2c5473": 2,
-    "Stefania_Gorshkova by 815eb599a8de2c4a2951": 2,
-    "Futaba_Makai_魔界_二葉 by 815eb599a8de2c4a2951": 2,
-    "Mors by b0e17ccd27d3e0e05f9d": 2,
     "Caesar_King by b0e17ccd27d3e0e05f9d": 2,
-    "Chocolate by dictator1945": 2,
-    "Belarus by beepboop": 1
+    "Belarus by beepboop": 2,
+    "Ticket_Taker by corn123": 1,
+    "Aloysius_OHare by b0e17ccd27d3e0e05f9d": 1,
+    "Blondinka_Almaz by 815eb599a8de2c4a2951": 1,
+    "Freya_von_Eisenhart by veronica": 1,
+    "Russian_Supermodel_GF by 815eb599a8de2c4a2951": 1,
+    "Jitsuko_Ayatsuji_絢辻_実子 by 815eb599a8de2c4a2951": 1,
+    "Pulchra_Fellini by dc49f441e6ca0d7f8595": 1,
+    "Cyra_Rose by dc49f441e6ca0d7f8595": 1
   }
 }
