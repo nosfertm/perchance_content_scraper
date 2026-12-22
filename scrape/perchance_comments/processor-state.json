@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-22",
-      "calls": 12,
+      "calls": 15,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-22",
-      "calls": 3,
+      "calls": 5,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -27,23 +27,17 @@
     }
   },
   "attempts": {
-    "Saoirse_OConnor by 815eb599a8de2c4a2951": 2,
-    "Minos_prime by fda5500d4f66c67dd019": 2,
-    "Queen_Clarah by beepboop": 2,
-    "Dr_Elias_Voidwalker by bella": 2,
-    "Ryo_Mendoza by 815eb599a8de2c4a2951": 2,
-    "Pierrot by CYN_MURDER_DRONEZ_ABSOLUTE-SOLVER": 2,
-    "Gold_Ship_ゴールドシップ by vietnamese_guy": 2,
-    "Haru_Urara by vietnamese_guy": 2,
-    "Rice_Shower by vietnamese_guy": 2,
-    "Russian_Single_Mother by 815eb599a8de2c4a2951": 2,
-    "Linh_Pham by 815eb599a8de2c4a2951": 2,
-    "Deadly_Mercenary by 815eb599a8de2c4a2951": 1,
-    "Archie_Cuthbert by 815eb599a8de2c4a2951": 1,
-    "Evan by Anon": 1,
-    "Sexy_Female_Superhero by 815eb599a8de2c4a2951": 1,
-    "Darcy_Andrysiak by 815eb599a8de2c4a2951": 1,
-    "Goku_Kakarot by corn123": 1,
-    "Pierrot by corn123": 1
+    "Deadly_Mercenary by 815eb599a8de2c4a2951": 2,
+    "Archie_Cuthbert by 815eb599a8de2c4a2951": 2,
+    "Evan by Anon": 2,
+    "Sexy_Female_Superhero by 815eb599a8de2c4a2951": 2,
+    "Darcy_Andrysiak by 815eb599a8de2c4a2951": 2,
+    "Goku_Kakarot by corn123": 2,
+    "Pierrot by corn123": 2,
+    "Xingyue_Chen_陈_星月 by 815eb599a8de2c4a2951": 1,
+    "Forsaken by TheGalaxyFoxGirl": 1,
+    "Ziaophyrion by TheGalaxyFoxGirl": 1,
+    "Koi_Surjii by TheGalaxyFoxGirl": 1,
+    "Daryl_Dixon by dc49f441e6ca0d7f8595": 1
   }
 }
