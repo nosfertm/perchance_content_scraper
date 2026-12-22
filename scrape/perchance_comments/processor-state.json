@@ -1,49 +1,49 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-21",
-      "calls": 14,
+      "day": "2026-12-22",
+      "calls": 5,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-21",
-      "calls": 4,
+      "day": "2026-12-22",
+      "calls": 1,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-21",
+      "day": "2026-12-22",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-21",
-      "calls": 3,
+      "day": "2026-12-22",
+      "calls": 0,
       "exhaustedUntil": "2026-12-21T14:39:22.137Z"
     },
     "openrouter": {
-      "day": "2026-12-21",
+      "day": "2026-12-22",
       "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Ticket_Taker by corn123": 2,
-    "Aloysius_OHare by b0e17ccd27d3e0e05f9d": 2,
-    "Freya_von_Eisenhart by veronica": 2,
-    "Russian_Supermodel_GF by 815eb599a8de2c4a2951": 2,
-    "Jitsuko_Ayatsuji_絢辻_実子 by 815eb599a8de2c4a2951": 2,
-    "Pulchra_Fellini by dc49f441e6ca0d7f8595": 2,
-    "Cyra_Rose by dc49f441e6ca0d7f8595": 2,
-    "Valkraye_Sjerge by 86ca8958e16f5ff2a38c": 1,
-    "Caesar_King by dc49f441e6ca0d7f8595": 1,
-    "USA by beepboop": 1,
-    "Valkraye_Sjerge by b4b9ca60d43bc2da5c85": 1,
-    "Korean_Escort by 815eb599a8de2c4a2951": 1,
-    "Gentleman_cascade by 6e42b00698b01926abe1": 1,
-    "Legoshi by 815eb599a8de2c4a2951": 1,
-    "Beatrix by b0e17ccd27d3e0e05f9d": 1,
-    "Optera_Lepid by 815eb599a8de2c4a2951": 1,
-    "Haru by dc49f441e6ca0d7f8595": 1,
-    "shinso by 158bd69bf2d94417ff6b": 1
+    "Valkraye_Sjerge by 86ca8958e16f5ff2a38c": 2,
+    "Caesar_King by dc49f441e6ca0d7f8595": 2,
+    "USA by beepboop": 2,
+    "Valkraye_Sjerge by b4b9ca60d43bc2da5c85": 2,
+    "Korean_Escort by 815eb599a8de2c4a2951": 2,
+    "Gentleman_cascade by 6e42b00698b01926abe1": 2,
+    "Legoshi by 815eb599a8de2c4a2951": 2,
+    "Beatrix by b0e17ccd27d3e0e05f9d": 2,
+    "Optera_Lepid by 815eb599a8de2c4a2951": 2,
+    "Haru by dc49f441e6ca0d7f8595": 2,
+    "shinso by 158bd69bf2d94417ff6b": 2,
+    "Evan by fa3f12806de24b1f65e9": 1,
+    "Magnus_the_Red by 69fa90e243fd8fc711a2": 1,
+    "Kuroha_Amamiya_雨宮_黒羽 by 815eb599a8de2c4a2951": 1,
+    "Saoirse_OConnor by 815eb599a8de2c4a2951": 1,
+    "Minos_prime by fda5500d4f66c67dd019": 1,
+    "Queen_Clarah by beepboop": 1,
+    "Dr_Elias_Voidwalker by bella": 1
   }
 }
