@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-22",
-      "calls": 5,
+      "calls": 8,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-22",
-      "calls": 1,
+      "calls": 2,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,7 +17,7 @@
     },
     "groq": {
       "day": "2026-12-22",
-      "calls": 0,
+      "calls": 1,
       "exhaustedUntil": "2026-12-21T14:39:22.137Z"
     },
     "openrouter": {
@@ -27,23 +27,22 @@
     }
   },
   "attempts": {
-    "Valkraye_Sjerge by 86ca8958e16f5ff2a38c": 2,
-    "Caesar_King by dc49f441e6ca0d7f8595": 2,
     "USA by beepboop": 2,
     "Valkraye_Sjerge by b4b9ca60d43bc2da5c85": 2,
     "Korean_Escort by 815eb599a8de2c4a2951": 2,
-    "Gentleman_cascade by 6e42b00698b01926abe1": 2,
-    "Legoshi by 815eb599a8de2c4a2951": 2,
-    "Beatrix by b0e17ccd27d3e0e05f9d": 2,
-    "Optera_Lepid by 815eb599a8de2c4a2951": 2,
-    "Haru by dc49f441e6ca0d7f8595": 2,
-    "shinso by 158bd69bf2d94417ff6b": 2,
-    "Evan by fa3f12806de24b1f65e9": 1,
-    "Magnus_the_Red by 69fa90e243fd8fc711a2": 1,
-    "Kuroha_Amamiya_雨宮_黒羽 by 815eb599a8de2c4a2951": 1,
-    "Saoirse_OConnor by 815eb599a8de2c4a2951": 1,
-    "Minos_prime by fda5500d4f66c67dd019": 1,
-    "Queen_Clarah by beepboop": 1,
-    "Dr_Elias_Voidwalker by bella": 1
+    "Evan by fa3f12806de24b1f65e9": 2,
+    "Magnus_the_Red by 69fa90e243fd8fc711a2": 2,
+    "Kuroha_Amamiya_雨宮_黒羽 by 815eb599a8de2c4a2951": 2,
+    "Saoirse_OConnor by 815eb599a8de2c4a2951": 2,
+    "Minos_prime by fda5500d4f66c67dd019": 2,
+    "Queen_Clarah by beepboop": 2,
+    "Dr_Elias_Voidwalker by bella": 2,
+    "Ryo_Mendoza by 815eb599a8de2c4a2951": 1,
+    "Pierrot by CYN_MURDER_DRONEZ_ABSOLUTE-SOLVER": 1,
+    "Gold_Ship_ゴールドシップ by vietnamese_guy": 1,
+    "Haru_Urara by vietnamese_guy": 1,
+    "Rice_Shower by vietnamese_guy": 1,
+    "Russian_Single_Mother by 815eb599a8de2c4a2951": 1,
+    "Linh_Pham by 815eb599a8de2c4a2951": 1
   }
 }
