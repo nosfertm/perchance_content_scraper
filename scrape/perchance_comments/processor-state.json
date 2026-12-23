@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-23",
-      "calls": 4,
+      "calls": 5,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-23",
-      "calls": 1,
+      "calls": 3,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,7 +17,7 @@
     },
     "groq": {
       "day": "2026-12-23",
-      "calls": 0,
+      "calls": 2,
       "exhaustedUntil": "2026-12-21T14:39:22.137Z"
     },
     "openrouter": {
@@ -27,23 +27,17 @@
     }
   },
   "attempts": {
-    "Merle_Dixon by dc49f441e6ca0d7f8595": 2,
-    "Gubby by slingshot17": 2,
-    "The_Heroic_Pig by 22177d8198eae058d964": 2,
-    "12_year_old_Japanese_girl by 815eb599a8de2c4a2951": 2,
-    "From_The_Caves by amosmine": 2,
-    "Khalid_Al-Mansour by 815eb599a8de2c4a2951": 2,
-    "Zhao by dc49f441e6ca0d7f8595": 2,
-    "Nora_Janssens by 815eb599a8de2c4a2951": 2,
-    "Pulchra_Fellini by b0e17ccd27d3e0e05f9d": 2,
-    "Barbarian by b0e17ccd27d3e0e05f9d": 2,
-    "Von_Lycaon by dc49f441e6ca0d7f8595": 2,
-    "Chrystal_Silverbrook by 815eb599a8de2c4a2951": 2,
-    "Kanye_West_Ye by Mr_West": 1,
-    "Corin_Wickes by b0e17ccd27d3e0e05f9d": 1,
-    "Alexandrina_Sebastiane by b0e17ccd27d3e0e05f9d": 1,
-    "Ellen_Joe by b0e17ccd27d3e0e05f9d": 1,
-    "Von_Lycaon by b0e17ccd27d3e0e05f9d": 1,
-    "Corn123 by corn123": 1
+    "Kanye_West_Ye by Mr_West": 2,
+    "Corin_Wickes by b0e17ccd27d3e0e05f9d": 2,
+    "Alexandrina_Sebastiane by b0e17ccd27d3e0e05f9d": 2,
+    "Ellen_Joe by b0e17ccd27d3e0e05f9d": 2,
+    "Von_Lycaon by b0e17ccd27d3e0e05f9d": 2,
+    "Corn123 by corn123": 2,
+    "Sebastian_Solace by corn123": 1,
+    "Hershel_Angermuller by 815eb599a8de2c4a2951": 1,
+    "Evelyn_Chevalier by b0e17ccd27d3e0e05f9d": 1,
+    "Luna by 8800a089f334a98e63a8": 1,
+    "Serena_Vale by 6b8b46da36846a1ec48d": 1,
+    "Jinx by corn123": 1
   }
 }
