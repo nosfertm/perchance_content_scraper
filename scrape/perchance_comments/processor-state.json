@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-23",
-      "calls": 5,
+      "calls": 11,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-23",
-      "calls": 3,
+      "calls": 4,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,27 +17,31 @@
     },
     "groq": {
       "day": "2026-12-23",
-      "calls": 2,
-      "exhaustedUntil": "2026-12-21T14:39:22.137Z"
+      "calls": 4,
+      "exhaustedUntil": "2026-12-23T10:00:23.536Z"
     },
     "openrouter": {
       "day": "2026-12-23",
-      "calls": 0,
+      "calls": 2,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Kanye_West_Ye by Mr_West": 2,
-    "Corin_Wickes by b0e17ccd27d3e0e05f9d": 2,
-    "Alexandrina_Sebastiane by b0e17ccd27d3e0e05f9d": 2,
-    "Ellen_Joe by b0e17ccd27d3e0e05f9d": 2,
-    "Von_Lycaon by b0e17ccd27d3e0e05f9d": 2,
-    "Corn123 by corn123": 2,
     "Sebastian_Solace by corn123": 1,
     "Hershel_Angermuller by 815eb599a8de2c4a2951": 1,
     "Evelyn_Chevalier by b0e17ccd27d3e0e05f9d": 1,
     "Luna by 8800a089f334a98e63a8": 1,
-    "Serena_Vale by 6b8b46da36846a1ec48d": 1,
-    "Jinx by corn123": 1
+    "Serena_Vale by 6b8b46da36846a1ec48d": 2,
+    "Jinx by corn123": 2,
+    "Raffaele_Di_Pietro by 815eb599a8de2c4a2951": 1,
+    "Negan_Smith by pulchras_husband": 1,
+    "Leon by Felix": 1,
+    "Russia by 1miss1anya1": 1,
+    "Professor_X-Rated by 815eb599a8de2c4a2951": 1,
+    "Professor_Xenon by 815eb599a8de2c4a2951": 1,
+    "Malkia_Wajua by 815eb599a8de2c4a2951": 1,
+    "Emiliano_de_Narvaez by 815eb599a8de2c4a2951": 1,
+    "Kathryn_Roxburgh by 815eb599a8de2c4a2951": 1,
+    "Nyx_Velvet by b0e17ccd27d3e0e05f9d": 1
   }
 }
