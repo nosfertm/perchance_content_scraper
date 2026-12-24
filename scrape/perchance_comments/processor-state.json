@@ -1,45 +1,50 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-23",
-      "calls": 20,
+      "day": "2026-12-24",
+      "calls": 2,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-23",
-      "calls": 4,
+      "day": "2026-12-24",
+      "calls": 2,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-23",
+      "day": "2026-12-24",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-23",
-      "calls": 5,
+      "day": "2026-12-24",
+      "calls": 1,
       "exhaustedUntil": "2026-12-23T10:00:23.536Z"
     },
     "openrouter": {
-      "day": "2026-12-23",
-      "calls": 2,
+      "day": "2026-12-24",
+      "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Negan_Smith by pulchras_husband": 2,
     "Leon by Felix": 2,
     "Russia by 1miss1anya1": 2,
     "Nana by Pulchras_husband": 2,
     "Maya by d5513443fb272c7d5836": 2,
-    "Xiaolong by 32f54baf2461c8bcd115": 2,
-    "Character_Visualizer by Ash_sheher_sits-in-boxes": 2,
-    "Esdeath by dc49f441e6ca0d7f8595": 2,
-    "Fell_North_Star by b59600dfefe2ba2c5473": 1,
-    "Valzaroth by 366d51b609589565b14b": 1,
-    "Dr_Viktor_Krahe by karma1394": 1,
-    "Aida by 35c379531ba9e9dfc81f": 1,
-    "Vegeta by Mr_West": 1,
-    "Katsura_Akisada by 815eb599a8de2c4a2951": 1
+    "Fell_North_Star by b59600dfefe2ba2c5473": 2,
+    "Valzaroth by 366d51b609589565b14b": 2,
+    "Dr_Viktor_Krahe by karma1394": 2,
+    "Aida by 35c379531ba9e9dfc81f": 2,
+    "Vegeta by Mr_West": 2,
+    "Katsura_Akisada by 815eb599a8de2c4a2951": 2,
+    "Haiirono_Tamashi_灰色の魂 by 815eb599a8de2c4a2951": 1,
+    "Nightmare by e64909c5058c7771388e": 1,
+    "Malakai_Ohana by 815eb599a8de2c4a2951": 1,
+    "DougDoug_aka_Douglas_Wreden_Diablo_the_Cheater_BaldBald_Rig_Lord_etc by 33e76c91c7eca00e5bad": 1,
+    "N-0X0010010 by emberlin666": 1,
+    "Tenna by b59600dfefe2ba2c5473": 1,
+    "Sebastian_Solace by 33e76c91c7eca00e5bad": 1,
+    "Kaworu_Nagisa by karma1394": 1,
+    "Sukuna by Anon": 1
   }
 }
