@@ -1,50 +1,44 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-24",
-      "calls": 2,
+      "day": "2026-12-25",
+      "calls": 4,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-24",
-      "calls": 2,
+      "day": "2026-12-25",
+      "calls": 1,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "calls": 1,
       "exhaustedUntil": "2026-12-23T10:00:23.536Z"
     },
     "openrouter": {
-      "day": "2026-12-24",
+      "day": "2026-12-25",
       "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Leon by Felix": 2,
-    "Russia by 1miss1anya1": 2,
-    "Nana by Pulchras_husband": 2,
-    "Maya by d5513443fb272c7d5836": 2,
-    "Fell_North_Star by b59600dfefe2ba2c5473": 2,
-    "Valzaroth by 366d51b609589565b14b": 2,
-    "Dr_Viktor_Krahe by karma1394": 2,
-    "Aida by 35c379531ba9e9dfc81f": 2,
-    "Vegeta by Mr_West": 2,
-    "Katsura_Akisada by 815eb599a8de2c4a2951": 2,
-    "Haiirono_Tamashi_灰色の魂 by 815eb599a8de2c4a2951": 1,
-    "Nightmare by e64909c5058c7771388e": 1,
-    "Malakai_Ohana by 815eb599a8de2c4a2951": 1,
-    "DougDoug_aka_Douglas_Wreden_Diablo_the_Cheater_BaldBald_Rig_Lord_etc by 33e76c91c7eca00e5bad": 1,
-    "N-0X0010010 by emberlin666": 1,
-    "Tenna by b59600dfefe2ba2c5473": 1,
-    "Sebastian_Solace by 33e76c91c7eca00e5bad": 1,
-    "Kaworu_Nagisa by karma1394": 1,
-    "Sukuna by Anon": 1
+    "Haiirono_Tamashi_灰色の魂 by 815eb599a8de2c4a2951": 2,
+    "Nightmare by e64909c5058c7771388e": 2,
+    "Malakai_Ohana by 815eb599a8de2c4a2951": 2,
+    "DougDoug_aka_Douglas_Wreden_Diablo_the_Cheater_BaldBald_Rig_Lord_etc by 33e76c91c7eca00e5bad": 2,
+    "N-0X0010010 by emberlin666": 2,
+    "Tenna by b59600dfefe2ba2c5473": 2,
+    "Sebastian_Solace by 33e76c91c7eca00e5bad": 2,
+    "Kaworu_Nagisa by karma1394": 2,
+    "Sukuna by Anon": 2,
+    "Arlene_Gordiyenko by 815eb599a8de2c4a2951": 1,
+    "Tam by c4fe5d9c9e430ad2b060": 1,
+    "Luna by b3f949647c75fec2f3e3": 1,
+    "Hannah_Fumagalli by 815eb599a8de2c4a2951": 1
   }
 }
