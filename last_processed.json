@@ -120,10 +120,10 @@
     "deltaMinutes": 0
   },
   "nsfw": {
-    "messageId": "6b2dadfc2902f0e66a4c1c7f",
-    "time": 1798155772600,
-    "messagesAnalyzed_Total": 53455,
-    "messagesAnalyzed_lastRun": 0,
+    "messageId": "6b2df7544a9d2d95fa6f3dbe",
+    "time": 1798174548409,
+    "messagesAnalyzed_Total": 53468,
+    "messagesAnalyzed_lastRun": 13,
     "charactersFound_Total": 1695,
     "charactersFound_lastRun": 0,
     "charactersIgnored_Total": 2,
@@ -132,7 +132,7 @@
     "duplicatedCharacterLink_lastRun": 0,
     "duplicatedCharacterHash_Total": 0,
     "duplicatedCharacterHash_lastRun": 0,
-    "deltaMinutes": 236
+    "deltaMinutes": 313
   },
   "channel-hub": {
     "messageId": "6b24b53a9488ec617bf65751",
