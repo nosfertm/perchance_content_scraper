@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-26",
-      "calls": 10,
+      "calls": 13,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-26",
-      "calls": 3,
+      "calls": 4,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -22,18 +22,23 @@
     },
     "openrouter": {
       "day": "2026-12-26",
-      "calls": 1,
+      "calls": 2,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Qingyi by Pulchra_Fellini": 2,
-    "Weird_Insect by 33113cf0e41f5bfdd709": 2,
-    "Tsundere_succubus by 815eb599a8de2c4a2951": 2,
-    "Kai by 69343286cb56e0a1e656": 2,
-    "Aurora by gr0wly": 2,
-    "Brooklyn_and_Dr_Bleed by flowerbat77": 2,
-    "Scout by William_Livingstone_House_Slumpy": 2,
-    "Mimic by 9ddae106525efba9677f": 1
+    "Mimic by 9ddae106525efba9677f": 2,
+    "Senior_Drill_Instructor_Daniel_J_Hicks by 9ddae106525efba9677f": 1,
+    "Ollie by Pulchra_Fellini": 1,
+    "Nekomiya_Mana by Pulchra_Fellini": 1,
+    "Ju_Fufu by b0e17ccd27d3e0e05f9d": 1,
+    "Espeon by fd47134cd0f24ec49c29": 1,
+    "Glaceon by fd47134cd0f24ec49c29": 1,
+    "Jolteon by fd47134cd0f24ec49c29": 1,
+    "Leafeon by fd47134cd0f24ec49c29": 1,
+    "Sylveon by fd47134cd0f24ec49c29": 1,
+    "Observer_Alpha by b0e17ccd27d3e0e05f9d": 1,
+    "Purifier by b0e17ccd27d3e0e05f9d": 1,
+    "Tester_Beta by b0e17ccd27d3e0e05f9d": 1
   }
 }
