@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-26",
-      "calls": 6,
+      "calls": 10,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -22,29 +22,18 @@
     },
     "openrouter": {
       "day": "2026-12-26",
-      "calls": 0,
+      "calls": 1,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Alice_Ayona by 15eed40089bd3d1896c3": 2,
-    "Nana_Komori by 15eed40089bd3d1896c3": 2,
-    "Taliyah by 15eed40089bd3d1896c3": 2,
-    "Sierra by 9b9c51b7e943a46e141b": 2,
-    "CENSOR by 6cbb3dcc7e0499346dad": 2,
-    "Vladimir_Ampire by arcticblaze": 2,
-    "Baylee_me_irl by fangedrose7": 2,
-    "Faye by dragon28": 2,
-    "Miso by Anon": 2,
-    "Odysseus by 1679c4e733bb1a794dc5": 2,
-    "Calypso by 1679c4e733bb1a794dc5": 2,
-    "Qingyi by Pulchra_Fellini": 1,
-    "Weird_Insect by 33113cf0e41f5bfdd709": 1,
-    "Adam_Szalinski by William_Livingstone_House_Slumpy": 1,
-    "Tsundere_succubus by 815eb599a8de2c4a2951": 1,
-    "Kai by 69343286cb56e0a1e656": 1,
-    "Aurora by gr0wly": 1,
-    "Brooklyn_and_Dr_Bleed by flowerbat77": 1,
-    "Scout by William_Livingstone_House_Slumpy": 1
+    "Qingyi by Pulchra_Fellini": 2,
+    "Weird_Insect by 33113cf0e41f5bfdd709": 2,
+    "Tsundere_succubus by 815eb599a8de2c4a2951": 2,
+    "Kai by 69343286cb56e0a1e656": 2,
+    "Aurora by gr0wly": 2,
+    "Brooklyn_and_Dr_Bleed by flowerbat77": 2,
+    "Scout by William_Livingstone_House_Slumpy": 2,
+    "Mimic by 9ddae106525efba9677f": 1
   }
 }
