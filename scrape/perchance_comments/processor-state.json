@@ -1,47 +1,54 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-27",
-      "calls": 14,
+      "day": "2026-12-28",
+      "calls": 9,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-27",
+      "day": "2026-12-28",
       "calls": 1,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-27",
+      "day": "2026-12-28",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-27",
-      "calls": 0,
-      "exhaustedUntil": "2026-12-23T10:00:23.536Z"
+      "day": "2026-12-28",
+      "calls": 1,
+      "exhaustedUntil": "2026-12-28T05:21:05.976Z"
     },
     "openrouter": {
-      "day": "2026-12-27",
+      "day": "2026-12-28",
       "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Vivianne_Ampire by vladdysbat1": 2,
-    "Xenomorph by 9ddae106525efba9677f": 2,
-    "Emiliano_Coyopotl by 815eb599a8de2c4a2951": 1,
-    "Pulchra_Fellini by Pulchra_Fellini": 1,
-    "Vladimir_Ampire by VladtheythemVladimir_Ampire_simp_3": 1,
-    "Mizu by 79216b242bd38898216f": 1,
-    "Tae_Young by c4fe5d9c9e430ad2b060": 1,
-    "Dr_Ignacious_Bleed by ignacious20": 1,
-    "Hanus by Pulchra_Fellini": 1,
-    "Anne by 576710e3e7d45fa1ff46": 1,
-    "Bella by 576710e3e7d45fa1ff46": 1,
-    "Camari by 576710e3e7d45fa1ff46": 1,
-    "Ignyssa by 576710e3e7d45fa1ff46": 1,
-    "Leili_Sklivna by 576710e3e7d45fa1ff46": 1,
-    "Nat by 576710e3e7d45fa1ff46": 1,
-    "Rin by 576710e3e7d45fa1ff46": 1
+    "Emiliano_Coyopotl by 815eb599a8de2c4a2951": 2,
+    "Pulchra_Fellini by Pulchra_Fellini": 2,
+    "Vladimir_Ampire by VladtheythemVladimir_Ampire_simp_3": 2,
+    "Mizu by 79216b242bd38898216f": 2,
+    "Tae_Young by c4fe5d9c9e430ad2b060": 2,
+    "Dr_Ignacious_Bleed by ignacious20": 2,
+    "Hanus by Pulchra_Fellini": 2,
+    "Anne by 576710e3e7d45fa1ff46": 2,
+    "Bella by 576710e3e7d45fa1ff46": 2,
+    "Camari by 576710e3e7d45fa1ff46": 2,
+    "Ignyssa by 576710e3e7d45fa1ff46": 2,
+    "Leili_Sklivna by 576710e3e7d45fa1ff46": 2,
+    "Nat by 576710e3e7d45fa1ff46": 2,
+    "Rin by 576710e3e7d45fa1ff46": 2,
+    "Ryukvarn by 576710e3e7d45fa1ff46": 1,
+    "Sollienne_High_Power by 576710e3e7d45fa1ff46": 1,
+    "Sollienne_Low_Power by 576710e3e7d45fa1ff46": 1,
+    "Sollienne_Mid_Power by 576710e3e7d45fa1ff46": 1,
+    "Sylvie by 576710e3e7d45fa1ff46": 1,
+    "The_Naked_Knight by 576710e3e7d45fa1ff46": 1,
+    "Vesper by 576710e3e7d45fa1ff46": 1,
+    "Lilac_Vandermoor by 576710e3e7d45fa1ff46": 1,
+    "Yuzu_Hikari by 576710e3e7d45fa1ff46": 1
   }
 }
