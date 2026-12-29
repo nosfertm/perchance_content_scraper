@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-29",
-      "calls": 23,
+      "calls": 27,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-29",
-      "calls": 2,
+      "calls": 3,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -27,20 +27,21 @@
     }
   },
   "attempts": {
-    "Toru_Hagakure by 20f9fff3431807673b47": 2,
-    "Clover by guillotina": 2,
-    "Elusiv_Ampire by fall3nvaggi2": 2,
-    "Charlie_Ampire by fall3nvaggi2": 2,
-    "Gangle by emberlin666": 2,
-    "Jax by emberlin666": 2,
-    "Pomni by emberlin666": 2,
-    "Ragatha by emberlin666": 2,
-    "Rin by emberlin666": 1,
-    "Alastor_in_rut by deer77777": 1,
-    "Nexy_ass by mrwest": 1,
-    "Lilou_nsfw by 1677733bea604ba9948e": 1,
-    "Gameoverse by void001": 1,
-    "Kuroe_Akiyama by Nana": 1,
-    "Vincent_Ampire by AlastorVladDeer_demonHehimVxA": 1
+    "Rin by emberlin666": 2,
+    "Alastor_in_rut by deer77777": 2,
+    "Nexy_ass by mrwest": 2,
+    "Lilou_nsfw by 1677733bea604ba9948e": 2,
+    "Gameoverse by void001": 2,
+    "Kuroe_Akiyama by Nana": 2,
+    "Vincent_Ampire by AlastorVladDeer_demonHehimVxA": 2,
+    "Zooble by emberlin666": 1,
+    "Bubble by emberlin666": 1,
+    "Test26 by 928b35fea49e0be2e6cf": 1,
+    "Test25 by 928b35fea49e0be2e6cf": 1,
+    "Uvogin by d15eb551b7fffaa5d524": 1,
+    "Catacake84 by catacake84": 1,
+    "Professor_Elise_von_Halstead by 4367a1336b9b276dd4d0": 1,
+    "Vladimir_Ampire_ne_Vivianne by headcanons_Vladimir_as_a_gay_trans_man": 1,
+    "Dr_Ignacious_Bleed_hethey by Dr_Ignacious_Bleedhehimspiritual_surgeon": 1
   }
 }
