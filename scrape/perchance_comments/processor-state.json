@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-29",
-      "calls": 19,
+      "calls": 20,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-29",
-      "calls": 0,
+      "calls": 2,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -17,8 +17,8 @@
     },
     "groq": {
       "day": "2026-12-29",
-      "calls": 3,
-      "exhaustedUntil": "2026-12-28T05:21:05.976Z"
+      "calls": 5,
+      "exhaustedUntil": "2026-12-29T09:43:52.456Z"
     },
     "openrouter": {
       "day": "2026-12-29",
@@ -27,15 +27,18 @@
     }
   },
   "attempts": {
-    "Momoiro_Makiguchi by 815eb599a8de2c4a2951": 2,
-    "Cody by db250124e82b8b0a2485": 2,
-    "Kate by Pulchra_Fellini": 2,
     "Dr_Ignacious_Bleed by cha0sbat777": 2,
     "Nexy by d3n1z3n5": 2,
-    "Soukaku by Pulchra_Fellini": 2,
-    "Kaito by ec70aa1fc941f2b4aeba": 2,
-    "Kazuki by ec70aa1fc941f2b4aeba": 2,
-    "Angel_Dust_Anthony by Vladimir_AmpireHehimhis_I_bite": 1,
-    "Beepboop by beepboop": 1
+    "Angel_Dust_Anthony by Vladimir_AmpireHehimhis_I_bite": 2,
+    "Beepboop by beepboop": 2,
+    "Toru_Hagakure by 20f9fff3431807673b47": 1,
+    "Clover by guillotina": 1,
+    "Elusiv_Ampire by fall3nvaggi2": 1,
+    "Charlie_Ampire by fall3nvaggi2": 1,
+    "Gangle by emberlin666": 1,
+    "Jax by emberlin666": 1,
+    "Pomni by emberlin666": 1,
+    "Ragatha by emberlin666": 1,
+    "Rin by emberlin666": 1
   }
 }
