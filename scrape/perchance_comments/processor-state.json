@@ -2,7 +2,7 @@
   "providers": {
     "gemini": {
       "day": "2026-12-29",
-      "calls": 20,
+      "calls": 23,
       "exhaustedUntil": null
     },
     "workers-ai": {
@@ -17,28 +17,30 @@
     },
     "groq": {
       "day": "2026-12-29",
-      "calls": 5,
+      "calls": 6,
       "exhaustedUntil": "2026-12-29T09:43:52.456Z"
     },
     "openrouter": {
       "day": "2026-12-29",
-      "calls": 0,
+      "calls": 1,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Dr_Ignacious_Bleed by cha0sbat777": 2,
-    "Nexy by d3n1z3n5": 2,
-    "Angel_Dust_Anthony by Vladimir_AmpireHehimhis_I_bite": 2,
-    "Beepboop by beepboop": 2,
-    "Toru_Hagakure by 20f9fff3431807673b47": 1,
-    "Clover by guillotina": 1,
-    "Elusiv_Ampire by fall3nvaggi2": 1,
-    "Charlie_Ampire by fall3nvaggi2": 1,
-    "Gangle by emberlin666": 1,
-    "Jax by emberlin666": 1,
-    "Pomni by emberlin666": 1,
-    "Ragatha by emberlin666": 1,
-    "Rin by emberlin666": 1
+    "Toru_Hagakure by 20f9fff3431807673b47": 2,
+    "Clover by guillotina": 2,
+    "Elusiv_Ampire by fall3nvaggi2": 2,
+    "Charlie_Ampire by fall3nvaggi2": 2,
+    "Gangle by emberlin666": 2,
+    "Jax by emberlin666": 2,
+    "Pomni by emberlin666": 2,
+    "Ragatha by emberlin666": 2,
+    "Rin by emberlin666": 1,
+    "Alastor_in_rut by deer77777": 1,
+    "Nexy_ass by mrwest": 1,
+    "Lilou_nsfw by 1677733bea604ba9948e": 1,
+    "Gameoverse by void001": 1,
+    "Kuroe_Akiyama by Nana": 1,
+    "Vincent_Ampire by AlastorVladDeer_demonHehimVxA": 1
   }
 }
