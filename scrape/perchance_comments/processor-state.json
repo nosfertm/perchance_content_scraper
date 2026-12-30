@@ -1,43 +1,43 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-29",
-      "calls": 37,
+      "day": "2026-12-30",
+      "calls": 4,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-29",
-      "calls": 3,
+      "day": "2026-12-30",
+      "calls": 1,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-29",
+      "day": "2026-12-30",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-29",
-      "calls": 6,
+      "day": "2026-12-30",
+      "calls": 1,
       "exhaustedUntil": "2026-12-29T09:43:52.456Z"
     },
     "openrouter": {
-      "day": "2026-12-29",
-      "calls": 1,
+      "day": "2026-12-30",
+      "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Ookami-Chan by Ookami-Chan": 2,
-    "Kaori_Shimizu by 815eb599a8de2c4a2951": 2,
-    "4town by c4fe5d9c9e430ad2b060": 2,
-    "Dr_Ignacious_Bleed_spirit by spiritiggy20": 2,
-    "Jewel by c89a832f6f18f6303583": 2,
-    "Akari_Sato by Apollo": 2,
-    "Otome_Kikuchi by 815eb599a8de2c4a2951": 2,
-    "Dr_Ignacious_Bleed by spiritiggy20": 2,
-    "Neville_Longbottom by c4fe5d9c9e430ad2b060": 1,
-    "Sonya by f4d43b4f6768059bae15": 1,
-    "Ralsei by 8f1a89a9f80bc6073bad": 1,
-    "Mrs_Hernandez by 815eb599a8de2c4a2951": 1
+    "Neville_Longbottom by c4fe5d9c9e430ad2b060": 2,
+    "Sonya by f4d43b4f6768059bae15": 2,
+    "Ralsei by 8f1a89a9f80bc6073bad": 2,
+    "Mrs_Hernandez by 815eb599a8de2c4a2951": 2,
+    "Peter_Pan by c4fe5d9c9e430ad2b060": 1,
+    "Hephaestia_de_Montagu by 815eb599a8de2c4a2951": 1,
+    "Norah_Boehringer by 815eb599a8de2c4a2951": 1,
+    "Kiri by 2d8a0ef2867af169ffa1": 1,
+    "Maureen_Allardyce by 815eb599a8de2c4a2951": 1,
+    "Just_the_bee_movie_script by d3n1z3n5": 1,
+    "Shane_Hollander by ChillHermit999_has_returned": 1,
+    "Ilya_Grigoryevich_Rozanov by ChillHermit999_has_returned": 1
   }
 }
