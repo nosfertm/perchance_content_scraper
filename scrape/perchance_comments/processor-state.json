@@ -2,12 +2,12 @@
   "providers": {
     "gemini": {
       "day": "2026-12-31",
-      "calls": 13,
+      "calls": 18,
       "exhaustedUntil": null
     },
     "workers-ai": {
       "day": "2026-12-31",
-      "calls": 1,
+      "calls": 2,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
@@ -27,24 +27,18 @@
     }
   },
   "attempts": {
-    "THE_MURDERMASTER by d3n1z3n5": 2,
-    "Pierrot by 50b517e3cfbdc30da567": 2,
-    "Lysara by MelodyCreamy_θρ_Sheher": 2,
-    "Sunshroom by b97332f5c4f53c3127db": 2,
-    "Angelica by 005cb7ec30ebeda6935e": 2,
-    "Charlie_Morningstar by 005cb7ec30ebeda6935e": 2,
-    "Diane_Foxington by 005cb7ec30ebeda6935e": 2,
-    "Fredina by 005cb7ec30ebeda6935e": 2,
-    "Lilith by 005cb7ec30ebeda6935e": 2,
-    "Lucy by 005cb7ec30ebeda6935e": 2,
-    "Mira by 005cb7ec30ebeda6935e": 2,
-    "Raphtalia by 005cb7ec30ebeda6935e": 1,
-    "Stormurinna by 005cb7ec30ebeda6935e": 1,
-    "cherry by 005cb7ec30ebeda6935e": 1,
-    "monika by 005cb7ec30ebeda6935e": 1,
-    "vilendra by 005cb7ec30ebeda6935e": 1,
-    "vorteil by 005cb7ec30ebeda6935e": 1,
-    "Mega_Man_X_X by zero4": 1,
-    "Zero by zero4": 1
+    "Raphtalia by 005cb7ec30ebeda6935e": 2,
+    "Stormurinna by 005cb7ec30ebeda6935e": 2,
+    "cherry by 005cb7ec30ebeda6935e": 2,
+    "monika by 005cb7ec30ebeda6935e": 2,
+    "vilendra by 005cb7ec30ebeda6935e": 2,
+    "vorteil by 005cb7ec30ebeda6935e": 2,
+    "Mega_Man_X_X by zero4": 2,
+    "Zero by zero4": 2,
+    "Zero_Mega_Man_Zero by zero4": 1,
+    "Annabeth by 9eeedfb9713acd87033e": 1,
+    "Juno by 7b5d7295da8848e98d61": 1,
+    "Darryl_Brunner by 815eb599a8de2c4a2951": 1,
+    "Artyom_Novikov by 815eb599a8de2c4a2951": 1
   }
 }
