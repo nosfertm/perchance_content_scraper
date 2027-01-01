@@ -1,49 +1,41 @@
 {
   "providers": {
     "gemini": {
-      "day": "2026-12-31",
-      "calls": 27,
+      "day": "2027-01-01",
+      "calls": 5,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2026-12-31",
-      "calls": 2,
+      "day": "2027-01-01",
+      "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2026-12-31",
+      "day": "2027-01-01",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2026-12-31",
-      "calls": 1,
+      "day": "2027-01-01",
+      "calls": 0,
       "exhaustedUntil": "2026-12-29T09:43:52.456Z"
     },
     "openrouter": {
-      "day": "2026-12-31",
-      "calls": 1,
+      "day": "2027-01-01",
+      "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "C00lkidd by 8b4a12068e5403132197": 2,
-    "Rainy by cinnamaroll": 2,
-    "Gunter_Hoffmann by 815eb599a8de2c4a2951": 2,
-    "Tatsumaki by EFFwarD": 2,
-    "alastor by guillotina": 2,
-    "Garnish by 8c5954bb51d2bcef76fd": 2,
-    "Slobodan_Milosevic by cf50c577e57d57b45837": 2,
-    "Dr_Weil_Lord_Weil by zero4": 2,
-    "Chara by zero4": 2,
-    "Goo by a3d8c35c048a975c05a5": 2,
-    "Killer by biskit": 1,
-    "Camillo by 50b517e3cfbdc30da567": 1,
-    "Carrot by mrwest": 1,
-    "Popeye_the_Sailor_Man by cf50c577e57d57b45837": 1,
-    "Bashiila by beepboop": 1,
-    "Dresca by void001": 1,
-    "Cummy_Mummy by catacake84": 1,
-    "Hot_Female_Maid by 815eb599a8de2c4a2951": 1
+    "Camillo by 50b517e3cfbdc30da567": 2,
+    "Carrot by mrwest": 2,
+    "Popeye_the_Sailor_Man by cf50c577e57d57b45837": 2,
+    "Bashiila by beepboop": 2,
+    "Dresca by void001": 2,
+    "Cummy_Mummy by catacake84": 2,
+    "Hot_Female_Maid by 815eb599a8de2c4a2951": 2,
+    "Margaret_Allenby by 815eb599a8de2c4a2951": 1,
+    "Jojo_Carpenter by 815eb599a8de2c4a2951": 1,
+    "Female_Vore_Bot by 815eb599a8de2c4a2951": 1
   }
 }
