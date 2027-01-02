@@ -1,46 +1,51 @@
 {
   "providers": {
     "gemini": {
-      "day": "2027-01-01",
-      "calls": 25,
+      "day": "2027-01-02",
+      "calls": 5,
       "exhaustedUntil": null
     },
     "workers-ai": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "calls": 0,
       "exhaustedUntil": "2026-12-11T00:00:00.000Z"
     },
     "mistral": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "calls": 0,
       "exhaustedUntil": null
     },
     "groq": {
-      "day": "2027-01-01",
-      "calls": 1,
+      "day": "2027-01-02",
+      "calls": 0,
       "exhaustedUntil": "2026-12-29T09:43:52.456Z"
     },
     "openrouter": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "calls": 0,
       "exhaustedUntil": null
     }
   },
   "attempts": {
-    "Brittany_Lestritten by 815eb599a8de2c4a2951": 2,
-    "Nathaniel_Homewood by 815eb599a8de2c4a2951": 2,
-    "Kaido by The_NNN": 2,
-    "Kaido_JSON_VER by The_NNN": 2,
-    "Chara_LoveManiac by Anon": 1,
-    "Hot_Japanese_Idol_Girl by 815eb599a8de2c4a2951": 1,
-    "Anna_Smith by 815eb599a8de2c4a2951": 1,
-    "Lilianna_Astor by 815eb599a8de2c4a2951": 1,
-    "Mahsa_Daryabegi by 815eb599a8de2c4a2951": 1,
-    "Esdeath by Anon": 1,
-    "Tei_Monoma by c4fe5d9c9e430ad2b060": 1,
-    "Erwin_Rommel by Herr_Wolf_ANTI_COMMUNIST_⃠⃠": 1,
-    "Chara_LoveManiac by zero4": 1,
-    "Thief by 815eb599a8de2c4a2951": 1,
-    "SCP-_9702 by b59600dfefe2ba2c5473": 1
+    "Chara_LoveManiac by Anon": 2,
+    "Hot_Japanese_Idol_Girl by 815eb599a8de2c4a2951": 2,
+    "Anna_Smith by 815eb599a8de2c4a2951": 2,
+    "Lilianna_Astor by 815eb599a8de2c4a2951": 2,
+    "Mahsa_Daryabegi by 815eb599a8de2c4a2951": 2,
+    "Esdeath by Anon": 2,
+    "Tei_Monoma by c4fe5d9c9e430ad2b060": 2,
+    "Erwin_Rommel by Herr_Wolf_ANTI_COMMUNIST_⃠⃠": 2,
+    "Chara_LoveManiac by zero4": 2,
+    "Thief by 815eb599a8de2c4a2951": 2,
+    "SCP-_9702 by b59600dfefe2ba2c5473": 2,
+    "Joanna_Earl by 815eb599a8de2c4a2951": 1,
+    "Hot_Shy_Female_18_Year_Old by 815eb599a8de2c4a2951": 1,
+    "Stonegate_correctional_institution by redmike24": 1,
+    "Luigi by bot573825328": 1,
+    "Adolf_Hitler by Herr_Wolf_ANTI_COMMUNIST_⃠⃠": 1,
+    "Lunetta by 815eb599a8de2c4a2951": 1,
+    "Reginald_Tudor by 815eb599a8de2c4a2951": 1,
+    "Aya_Coleman by 815eb599a8de2c4a2951": 1,
+    "Irene_Cavendish by 815eb599a8de2c4a2951": 1
   }
 }
